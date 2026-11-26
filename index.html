@@ -389,8 +389,9 @@ footer p{max-width:620px;margin:8px auto}
     <div class="grid g3">
       <label class="f full">Your name <small>(goes on your plan)</small>
         <div class="inp"><input id="i-name" placeholder="e.g. Rachel" autocomplete="off"></div></label>
-      <label class="f">Age
-        <div class="inp"><input id="i-age" inputmode="numeric" value="28"></div></label>
+      <label class="f">Date of birth
+        <div class="inp"><input id="i-dob" type="date" value="1998-03-15" min="1930-01-01"></div>
+        <span class="thline" id="age-1"></span></label>
       <div class="f">Monthly salary <small>before CPF</small>
         <div class="inp"><span>$</span><input id="i-pay" inputmode="numeric" value="5000"></div>
         <span class="thline" id="th-1"></span>
@@ -407,7 +408,7 @@ footer p{max-width:620px;margin:8px auto}
       <div class="grp" style="margin-top:22px">Your partner</div>
       <div class="grid g3">
         <label class="f">Partner's name<div class="inp"><input id="p-name" placeholder="e.g. Daniel" autocomplete="off"></div></label>
-        <label class="f">Age<div class="inp"><input id="p-age" inputmode="numeric" value="30"></div></label>
+        <label class="f">Date of birth<div class="inp"><input id="p-dob" type="date" value="1996-06-20" min="1930-01-01"></div><span class="thline" id="age-2"></span></label>
         <div class="f">Monthly salary <small>before CPF</small><div class="inp"><span>$</span><input id="p-pay" inputmode="numeric" value="5600"></div>
           <span class="thline" id="th-2"></span>
           <label class="nocpf"><input type="checkbox" id="p-nocpf"> No CPF (foreigner)</label></div>
@@ -767,7 +768,7 @@ var num=function(el){var v=parseFloat(String(el.value).replace(/[^0-9.]/g,""));r
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 var store={get:function(k){try{return JSON.parse(localStorage.getItem("cc_"+k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem("cc_"+k,JSON.stringify(v))}catch(e){}}};
 var BLANK=!!store.get("blank");
-var CLEAR_IDS=["i-name","i-age","i-pay","i-sav","i-ins","i-oa","p-name","p-age","p-pay","p-sav","p-ins","p-oa","i-live","i-cs","i-ci",
+var CLEAR_IDS=["i-name","i-dob","i-pay","i-sav","i-ins","i-oa","p-name","p-dob","p-pay","p-sav","p-ins","p-oa","i-live","i-cs","i-ci",
   "rt-name","rt-age","rt-need","rt-sav","rt-add","es-prop","es-oth","em-now","em-want"];
 if(BLANK){CLEAR_IDS.forEach(function(id){var el=document.getElementById(id);if(el){if(el.value&&el.value!=="0"&&!el.placeholder)el.placeholder="e.g. "+el.value;el.value=""}});
   $$(".ex,.al").forEach(function(el){if(el.value&&el.value!=="0")el.placeholder="e.g. "+el.value;el.value=""})}
@@ -779,6 +780,7 @@ if(BLANK){CLEAR_IDS.forEach(function(id){var el=document.getElementById(id);if(e
     store.set("blank",true);
     location.reload()})})();
 var YEAR=new Date().getFullYear();
+["#i-dob","#p-dob"].forEach(function(id){var e=$(id);if(e)e.max=new Date().toISOString().slice(0,10)});
 var INFL=0.025;
 
 
@@ -845,19 +847,21 @@ var CAT=function(id){return CATS.filter(function(c){return c.id===id})[0]};
 
 var st=store.get("goals3")||{};
 var S={cat:"home",rate:0.06,goals:st.goals||[]};
-var I={name:$("#i-name"),age:$("#i-age"),pay:$("#i-pay"),sav:$("#i-sav"),live:$("#i-live"),ins:$("#i-ins"),cs:$("#i-cs"),ci:$("#i-ci"),oa:$("#i-oa")};
+var I={name:$("#i-name"),dob:$("#i-dob"),pay:$("#i-pay"),sav:$("#i-sav"),live:$("#i-live"),ins:$("#i-ins"),cs:$("#i-cs"),ci:$("#i-ci"),oa:$("#i-oa")};
 if(st.inputs){Object.keys(I).forEach(function(k){if(st.inputs[k]!=null)I[k].value=st.inputs[k]})}
 if(!S.goals.length&&!BLANK){S.goals=[
   {id:"reno-0",cat:"reno",tier:0,c:60000,yrs:5},
   {id:"retire-1",cat:"retire",tier:1,c:3500*12*25,mo:3500,cpf:0,yrs:37}]}
 function save(){var inp={},p2={};Object.keys(I).forEach(function(k){inp[k]=I[k].value});if(typeof P2!=="undefined")Object.keys(P2).forEach(function(k){p2[k]=P2[k].value});store.set("goals3",{goals:S.goals,inputs:inp,p2:p2,mode:S.mode,share:S.share})}
 
-function age(){return Math.max(16,Math.min(80,num(I.age)||30))}
-var P2={name:$("#p-name"),age:$("#p-age"),pay:$("#p-pay"),sav:$("#p-sav"),ins:$("#p-ins"),oa:$("#p-oa"),start:$("#p-start")};
+function ageFrom(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||"");if(!m)return null;var t=new Date(),a=t.getFullYear()-(+m[1]);
+  if(t.getMonth()+1<+m[2]||(t.getMonth()+1===+m[2]&&t.getDate()<+m[3]))a--;return a>=0&&a<120?a:null}
+function age(){var a=ageFrom(I.dob.value);return Math.max(16,Math.min(80,a==null?30:a))}
+var P2={name:$("#p-name"),dob:$("#p-dob"),pay:$("#p-pay"),sav:$("#p-sav"),ins:$("#p-ins"),oa:$("#p-oa"),start:$("#p-start")};
 S.mode=(st.mode)||"solo";S.share=st.share||"income";
 if(st.p2)Object.keys(P2).forEach(function(k){if(st.p2[k]!=null)P2[k].value=st.p2[k]});
 function couple(){return S.mode==="couple"}
-function age2(){return Math.max(16,Math.min(80,num(P2.age)||30))}
+function age2(){var a=ageFrom(P2.dob.value);return Math.max(16,Math.min(80,a==null?30:a))}
 function T(k){return num(I[k])+(couple()&&P2[k]?num(P2[k]):0)}
 function nm1(){return I.name.value.trim()||"You"}
 function nm2(){return P2.name.value.trim()||"Your partner"}
@@ -948,7 +952,8 @@ function compute(){
 /* ---------- step 3 render ---------- */
 function renderTH(){
   var line=function(id,gross,a,no){var e=no?0:empCPF(gross,a);$(id).textContent=gross>0?(no?"Take-home "+fmt(gross)+" (no CPF)":"Take-home ≈ "+fmt(gross-e)+" after "+fmt(e)+" employee CPF"):""};
-  line("#th-1",num(I.pay),age(),$("#i-nocpf").checked);line("#th-2",num(P2.pay),age2(),$("#p-nocpf").checked)}
+  line("#th-1",num(I.pay),age(),$("#i-nocpf").checked);line("#th-2",num(P2.pay),age2(),$("#p-nocpf").checked);
+  var al=function(id,v){var a=ageFrom(v);$(id).textContent=a==null?"":"Age "+a};al("#age-1",I.dob.value);al("#age-2",P2.dob.value)}
 function renderPlan(){
   renderTH();
   var R=compute(),name=I.name.value.trim();
