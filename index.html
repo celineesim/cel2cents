@@ -178,7 +178,7 @@ details p{color:var(--muted);margin:8px 0 0}
 .cta .who{font-size:13px;opacity:.75;margin-top:16px}
 .toast{font-size:14px;margin-top:10px;min-height:20px;opacity:.9}
 
-.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:26px 0}
 @media (max-width:860px){.menu{grid-template-columns:1fr}}
 @media (max-width:640px){.menu{grid-template-columns:1fr}}
 .tool{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;transition:transform .15s, box-shadow .15s}
@@ -316,6 +316,9 @@ footer{padding:26px 0 50px;text-align:center;color:var(--muted);font-size:13px}
 footer .sig{font-family:"Fraunces",serif;font-style:italic;font-size:30px;color:var(--ink)}
 footer p{max-width:620px;margin:8px auto}
 .view{display:none}.view.on{display:block}
+@media (max-width:640px){.topbar .wrap{flex-wrap:wrap;height:auto;padding:8px 12px;row-gap:4px}.topbar nav{order:3;width:100%;margin-left:0;justify-content:space-between}.topbar .clearbtn{margin-left:auto}}
+.topbar .tag{display:none}.topbar .name{white-space:nowrap}
+@media (max-width:520px){.chk .grid{grid-template-columns:1fr}}
 .clearbtn{margin-left:8px;border:1.5px solid rgba(255,255,255,.45);background:transparent;color:var(--brand-ink);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;white-space:nowrap}
 .inp input::placeholder{font-weight:500;color:#B5AEA3;opacity:1}
 .clearbtn:hover{background:rgba(255,255,255,.12)}
@@ -335,6 +338,7 @@ footer p{max-width:620px;margin:8px auto}
       <a href="#goals" data-nav="goals">Goals</a>
       <a href="#invest" data-nav="invest">Investing</a>
       <a href="#retire" data-nav="retire">Retirement</a>
+      <a href="#children" data-nav="children">Kids</a>
     </nav>
     <button type="button" class="clearbtn" id="clear-all" title="Clear every field in all three tools, ready for a new person">↺ <span class="lg">Clear all</span></button>
   </div>
@@ -347,7 +351,7 @@ footer p{max-width:620px;margin:8px auto}
   <div class="hero">
     <div class="eyebrow">Free money tools</div>
     <h1>Your money, <em>with a plan.</em></h1>
-    <p class="lede">Three quick, no-jargon tools. Work out what your goals really cost and how much to set aside, then learn how to start investing without stress.</p>
+    <p class="lede">Four quick, no-jargon tools. Work out what your goals cost and how much to set aside, start investing without stress, plan your retirement, and see what the government gives your children.</p>
   </div>
   <div class="menu">
     <a class="tool" href="#goals">
@@ -367,6 +371,12 @@ footer p{max-width:620px;margin:8px auto}
       <h3>Retirement Ready</h3>
       <p>For 50 and above. A checklist of what to settle (will, LPA, CPF nomination) and a plan for how long your money lasts.</p>
       <span class="go">Check my retirement →</span>
+    </a>
+    <a class="tool" href="#children">
+      <div class="em">👶</div>
+      <h3>Children in Singapore</h3>
+      <p>Expecting, or have kids? See every government payout for each child from birth to 17, and the steps to claim them.</p>
+      <span class="go">See what my child gets →</span>
     </a>
   </div>
 </section>
@@ -748,6 +758,115 @@ footer p{max-width:620px;margin:8px auto}
   </div>
 </section>
 
+
+<!-- ============ CHILDREN ============ -->
+<style>
+#v-children{--a-cash:#D9703F;--a-cda:#1F4D3F;--a-ms:#7FA99B;--a-lsg:#D9A441;--a-edu:#7C68B0}
+.chk{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px;background:var(--soft)}
+.chk .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
+.chk .hd b{font-size:16px}.chk .tg{font-size:12px;font-weight:700;color:var(--accent);margin-left:6px}
+.chk .grid .inp{background:var(--card)}
+.chk select{border:0;background:transparent;outline:0;width:100%;font-size:17px;font-weight:700;height:100%}
+.chk .cap{font-size:13px;color:var(--muted);margin-top:8px}
+.ch-x{border:0;background:none;color:var(--muted);font-size:14px;text-decoration:underline;min-height:40px}
+.ch-big{font-family:"Fraunces",serif;font-weight:700;font-size:clamp(40px,7vw,60px);line-height:1;color:var(--brand);margin:6px 0 6px;white-space:nowrap}
+.ch-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--soft);margin-top:14px}.ch-bar i{display:block;height:100%}
+.ch-leg{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 4px;font-size:14px}
+.ch-leg div{display:flex;align-items:center;gap:7px}.ch-leg i{width:11px;height:11px;border-radius:3px;display:block}
+.ch-fig{position:relative;min-height:280px;margin-top:14px}.ch-fig svg{position:absolute;inset:0;width:100%;height:100%}
+.ch-book{border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
+.ch-book .bh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px}
+.ch-book h4{margin:0;font-size:17px}.ch-book .bh span{color:var(--muted);font-size:14px}
+.ch-book .bh b{font-family:"Fraunces",serif;font-size:24px;color:var(--brand);white-space:nowrap}
+table.ch-t{width:100%;border-collapse:collapse;font-size:14.5px}
+table.ch-t th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 6px;border-bottom:1.5px solid var(--line)}
+table.ch-t td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+table.ch-t td small{display:block;color:var(--muted);font-size:12.5px}
+table.ch-t .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.ch-t tr.tot td{font-weight:800;border-bottom:0}
+.ch-ac{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.ch-ac i{width:10px;height:10px;border-radius:3px}
+.ch-st{font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;white-space:nowrap;background:var(--good-soft);color:var(--good)}.ch-st.done{background:var(--soft);color:var(--muted)}
+@media(max-width:600px){table.ch-t thead{display:none}table.ch-t tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}table.ch-t td{border:0;padding:2px 0;text-align:left!important}table.ch-t td:empty{display:none}}
+.ch-task{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ch-task:last-child{border-bottom:0}
+.ch-task .d{font-size:13px;font-weight:700;color:#fff;background:var(--accent);border-radius:10px;padding:6px 10px;white-space:nowrap;height:max-content}
+.ch-task.ok .d{background:var(--brand)}.ch-task b{display:block}.ch-task span{color:var(--muted);font-size:15px}
+.ch-accts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.ch-accts div{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:14.5px;color:var(--muted)}
+.ch-accts b{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:15px;margin-bottom:4px}.ch-accts i{width:12px;height:12px;border-radius:3px}
+.ch-notes ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px}.ch-notes li{margin:5px 0}
+</style>
+<section class="view" id="v-children">
+  <div class="hero">
+    <div class="eyebrow">Children in Singapore</div>
+    <h1>What the government gives <em>your child.</em></h1>
+    <p class="lede">From birth to 17. Add each child or baby on the way to see every payout, where it lands and when.</p>
+    <p class="foot" style="margin-top:8px">Rules as at 4 December 2026, for Singapore Citizen children of married parents.</p>
+  </div>
+
+  <div class="card">
+    <div class="step"><b>1</b><h2>Your children</h2></div>
+    <p class="sub">Use the due date for a baby on the way. Birth order counts all children of the parents.</p>
+    <div id="ch-kids"></div>
+    <div class="btns" style="margin-top:14px"><button type="button" class="btn dark" id="ch-add">+ Add a child</button></div>
+  </div>
+
+  <div class="card">
+    <div class="step"><b>2</b><h2>Total support</h2></div>
+    <div class="sub" id="ch-lead" style="margin:6px 0 0"></div>
+    <div class="ch-big" id="ch-total">$0</div>
+    <div class="sub" id="ch-sub" style="margin:0"></div>
+    <div class="ch-bar" id="ch-bar"></div>
+    <div class="ch-leg" id="ch-leg"></div>
+    <div class="ch-fig"><svg id="ch-chart" role="img" aria-label="Payouts by year"></svg></div>
+    <p class="foot">Payouts by year, all children. Faded bars are already paid.</p>
+  </div>
+
+  <div class="card">
+    <div class="step"><b>3</b><h2>Each child's passbook</h2></div>
+    <p class="sub">Every payout, the account it goes into and when.</p>
+    <div id="ch-books"></div>
+  </div>
+
+  <div class="card">
+    <div class="step"><b>4</b><h2>What to do, and by when</h2></div>
+    <p class="sub">Payouts only arrive if the accounts are set up.</p>
+    <div id="ch-todo"></div>
+  </div>
+
+  <div class="card">
+    <div class="step"><b>+</b><h2>Where the money goes</h2></div>
+    <p class="sub">Not all of it is cash. Each account has its own spending rules.</p>
+    <div class="ch-accts">
+      <div><b><i style="background:var(--a-cash)"></i>Cash, via PayNow</b>Baby Gift and Child Credits. Paid to the bank account linked to the child's PayNow ID (NRIC or birth certificate number).</div>
+      <div><b><i style="background:var(--a-cda)"></i>Child Development Account</b>First Step Grant plus $1-for-$1 matching on what you save. For approved preschool and healthcare costs; no cash withdrawal.</div>
+      <div><b><i style="background:var(--a-ms)"></i>MediSave</b>Grant for newborns in the child's MediSave. For 3rd and later children born 18 Feb 2025 to 31 Mar 2027, $5,000 also goes to the mother's MediSave.</div>
+      <div><b><i style="background:var(--a-lsg)"></i>LifeSG credits</b>Child LifeSG Credits (2025, 2026) and Large Family LifeSG Credits, spent in the LifeSG app.</div>
+      <div><b><i style="background:var(--a-edu)"></i>Edusave and PSEA</b>About $2,500 of Edusave in school. $10,000 into the Post-Secondary Education Account at 17.</div>
+    </div>
+    <details class="more ch-notes"><summary>Not counted, and assumptions</summary>
+      <ul>
+        <li>Not counted: preschool subsidies (full-day childcare falls to $150 a month and infant care to $300 by 2030), tax reliefs, childcare leave, housing support, and further large-family support still to be announced.</li>
+        <li>Children born 14 Feb 2023 to 31 Mar 2027 get $10,000 in total from the Baby Bonus Cash Gift plus the April 2027 top-up. If they already got more, they keep it.</li>
+        <li>The Baby Gift is shown as two equal tranches within 12 months of birth.</li>
+        <li>Edusave is the government's estimate of about $2,500, shown only for children not yet in primary school.</li>
+        <li>Children born before 14 Feb 2023: Baby Bonus already paid under older rules is not counted.</li>
+        <li>Sources: <a href="https://www.life.gov.sg/family-parenting/benefits-support/sg-child-support-package">SG Child Support Package</a>, <a href="https://www.life.gov.sg/family-parenting/benefits-support/baby-bonus-scheme">Baby Bonus Scheme</a>, <a href="https://www.msf.gov.sg/what-we-do/support-families-and-parents/article/programmes/large-families-scheme">Large Families Scheme</a>, <a href="https://www.gov.sg/ndr2026/families/">NDR 2026 families</a>.</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="cta">
+    <h2>Plan for them early</h2>
+    <p>Government support covers part of the cost. Let's plan the rest: protection for the child, and savings for school and university.</p>
+    <div class="btns">
+      <button class="btn pri" id="ch-copy">Copy summary</button>
+      <a class="btn ghost" href="#goals">Plan my goals →</a>
+    </div>
+    <div class="toast" id="ch-toast"></div>
+  </div>
+</section>
+
 </main>
 
 <footer class="wrap">
@@ -785,7 +904,7 @@ var INFL=0.025;
 
 
 /* ---------- routing ---------- */
-function route(){var h=(location.hash||"#home").slice(1);if(["home","goals","invest","retire"].indexOf(h)<0)h="home";
+function route(){var h=(location.hash||"#home").slice(1);if(["home","goals","invest","retire","children"].indexOf(h)<0)h="home";
   $$(".view").forEach(function(v){v.classList.toggle("on",v.id==="v-"+h)});
   $$("[data-nav]").forEach(function(a){a.classList.toggle("on",a.dataset.nav===h)});
   window.scrollTo(0,0)}
@@ -1707,5 +1826,129 @@ $("#pdf-retire").addEventListener("click",function(){savePDF(this,"#toast-retire
 
 })();
 </script>
+<script>
+/* ---------- Children in Singapore ---------- */
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var fmt=function(n){return "$"+Math.round(n).toLocaleString("en-SG")};
+var fmtK=function(n){return n>=1000?"$"+(Math.round(n/100)/10).toString().replace(/\.0$/,"")+"k":"$"+Math.round(n)};
+var D=function(y,m,d){return new Date(y,m-1,d)};
+var nw=new Date(),TODAY=D(nw.getFullYear(),nw.getMonth()+1,nw.getDate()),TY=TODAY.getFullYear();
+var pd=function(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?D(+m[1],+m[2],+m[3]):null};
+var ds=function(d){return d.toLocaleDateString("en-SG",{day:"numeric",month:"short",year:"numeric"})};
+var ACC={cash:["Cash (PayNow)","--a-cash"],cda:["CDA","--a-cda"],ms:["MediSave","--a-ms"],lsg:["LifeSG credits","--a-lsg"],edu:["Edusave / PSEA","--a-edu"]},AK=Object.keys(ACC);
+var NEW=D(2027,4,1),BB23=D(2023,2,14),LFS=D(2025,2,18),MGN5=D(2025,4,1),CAPDL=D(2027,9,30),OLDCAP=[4000,7000,9000,9000,15000];
+var ord=function(n){return ["1st","2nd","3rd","4th","5th or later"][n-1]};
+
+function calc(k){
+  var b=pd(k.dob);if(!b)return {items:[],err:"Enter a date of birth or due date."};
+  var by=b.getFullYear(),o=Math.min(5,Math.max(1,+k.order||1)),it=[];
+  function add(lbl,acct,amt,when,date,note,part){if(amt>0)it.push({lbl:lbl,acct:acct,amt:amt,when:when,date:date,yr:date.getFullYear(),note:note||"",paid:date<TODAY,part:part})}
+  if(by<2009)return {items:[],err:"Children born before 2009 are past the age for these schemes."};
+  if(b>=NEW){add("Baby Gift, 1st tranche","cash",5000,"After birth",b);add("Baby Gift, 2nd tranche","cash",5000,"Within 12 months of birth",D(by+1,b.getMonth()+1,b.getDate()))}
+  else if(b>=BB23)add("Baby Bonus Cash Gift + top-up","cash",10000,by>=2026?"From birth; balance by 30 Apr 2027":"Paid since birth; top-up to $10,000 by 30 Apr 2027",by>=2026?D(2027,4,30):b,"Total of $10,000 under the new package",TODAY<D(2027,4,30));
+  var fsg=b>=NEW?5000:b>=LFS?(o>=3?10000:5000):b>=BB23?5000:b>=D(2016,3,24)?3000:0;
+  add("CDA First Step Grant","cda",fsg,"When the CDA opens",b,fsg===10000?"Large Families Scheme rate":"");
+  k._cap=0;k._old=0;
+  if(by>=2015){var old=(b>=BB23&&b<NEW)?OLDCAP[o-1]:0,early=old>5000&&TODAY<=CAPDL,cap=early?old:5000,sv=Math.max(0,+k.save||0),last=D(by+12,12,31);
+    add("CDA matching on your savings","cda",Math.min(sv,cap),early?"As you save; up to "+fmt(old)+" if saved by 30 Sep 2027, else $5,000":"As you save, until Dec "+(by+12),TODAY>last?last:(b>TODAY?b:TODAY),sv<cap?"Save "+fmt(cap-sv)+" more to get the full "+fmt(cap):"");
+    k._cap=cap;k._old=early?old:0}
+  var mgn=b>=MGN5?5000:b>=D(2015,1,1)?4000:b>=D(2012,8,26)?3000:0;
+  add("MediSave Grant for Newborns","ms",mgn,"At birth, into the child's MediSave",b);
+  if(o>=3&&b>=LFS&&b<NEW)add("Large Family MediSave Grant","ms",5000,"Into the mother's MediSave, after enrolment",b,"3rd and later children");
+  for(var y=Math.max(2026,by+1);y<=by+16;y++){var bd=D(y,b.getMonth()+1,b.getDate()),pay=y===2026?D(2027,4,30):(y===2027&&bd<D(2027,4,30)?D(2027,4,30):bd);it.push({lbl:"Child Credits",acct:"cash",amt:2000,date:pay,yr:pay.getFullYear(),paid:pay<TODAY,cc:y})}
+  [2025,2026].forEach(function(y){var a=y-by;if(a>=0&&a<=12)add("Child LifeSG Credits "+y,"lsg",500,a===0?"April "+(y+1):"July "+y,a===0?D(y+1,4,30):D(y,7,14))});
+  if(o>=3)[2025,2026].forEach(function(y){var a=y-by;if(a>=1&&a<=6)add("Large Family LifeSG Credits "+y,"lsg",1000,y===2025?"September 2025":"April 2026",y===2025?D(2025,9,10):D(2026,4,30))});
+  if(TY-by<=6)for(var e=by+7;e<=by+16;e++)it.push({lbl:"Edusave (about)",acct:"edu",amt:250,date:D(e,1,15),yr:e,paid:false,ed:1});
+  if(by+17>=2026){var pp=by+17===2026?D(2027,6,30):D(by+17,6,30);add("PSEA top-up","edu",10000,"June "+pp.getFullYear()+", age 17",pp)}
+  return {items:it,by:by,b:b,o:o};
+}
+
+var kids;try{kids=JSON.parse(localStorage.getItem("cc_kids"))}catch(e){}
+if(!Array.isArray(kids)||!kids.length)kids=[{name:"",dob:"",order:1,save:5000}];
+function save(){try{localStorage.setItem("cc_kids",JSON.stringify(kids.map(function(k){return {name:k.name,dob:k.dob,order:k.order,save:k.save}})))}catch(e){}}
+
+function drawInputs(){
+  $("#ch-kids").innerHTML=kids.map(function(k,i){var b=pd(k.dob),exp=b&&b>TODAY;
+    return '<div class="chk" data-i="'+i+'"><div class="hd"><b>'+esc(k.name||"Child "+(i+1))+(exp?'<span class="tg">On the way</span>':"")+'</b>'+(kids.length>1?'<button type="button" class="ch-x" data-del="'+i+'">Remove</button>':"")+'</div>'+
+    '<div class="grid g2"><label class="f">Name<div class="inp"><input data-k="name" value="'+esc(k.name||"")+'" placeholder="Baby\'s name" autocomplete="off"></div></label>'+
+    '<label class="f">Birth or due date<div class="inp"><input data-k="dob" type="date" value="'+esc(k.dob||"")+'"></div></label>'+
+    '<label class="f">Birth order<div class="inp"><select data-k="order">'+[1,2,3,4,5].map(function(n){return '<option value="'+n+'"'+(+k.order===n?" selected":"")+'>'+ord(n)+'</option>'}).join("")+'</select></div></label>'+
+    '<label class="f">You\'ll save into CDA<div class="inp"><span>$</span><input data-k="save" inputmode="numeric" value="'+esc(k.save==null?"":k.save)+'" placeholder="0"></div></label></div>'+
+    '<div class="cap" id="ch-cap-'+i+'"></div></div>'}).join("");
+}
+$("#ch-kids").addEventListener("input",function(e){var el=e.target,box=el.closest(".chk");if(!box||!el.dataset.k)return;var k=kids[+box.dataset.i];
+  k[el.dataset.k]=el.dataset.k==="save"?String(el.value).replace(/[^0-9]/g,""):el.value;save();render();
+  if(el.dataset.k!=="save"){var h=box.querySelector(".hd b");var b=pd(k.dob);h.innerHTML=esc(k.name||"Child "+(+box.dataset.i+1))+(b&&b>TODAY?'<span class="tg">On the way</span>':"")}});
+$("#ch-kids").addEventListener("click",function(e){var d=e.target.dataset.del;if(d==null)return;kids.splice(+d,1);save();drawInputs();render()});
+$("#ch-add").addEventListener("click",function(){kids.push({name:"",dob:"",order:Math.min(5,kids.length+1),save:5000});save();drawInputs();render();var l=document.querySelectorAll(".chk");l[l.length-1].querySelector("input").focus()});
+
+var R=[];
+function render(){
+  R=kids.map(function(k){var c=calc(k);c.k=k;return c});
+  kids.forEach(function(k,i){var h=$("#ch-cap-"+i);if(h)h.textContent=k._cap?"Matching cap "+fmt(k._cap)+(k._old?" if you save it by 30 Sep 2027; $5,000 after that":"")+". You save, the government adds the same.":""});
+  var all=[].concat.apply([],R.map(function(r){return r.items})),tot=0,fut=0,by={};
+  all.forEach(function(x){tot+=x.amt;if(!x.paid)fut+=x.amt;by[x.acct]=(by[x.acct]||0)+x.amt});
+  var v=R.filter(function(r){return r.items.length}),n=v.length;
+  $("#ch-lead").textContent=n>1?"For your "+n+" children":n?"For "+(v[0].k.name||"this child"):"";
+  $("#ch-total").textContent=fmt(tot);
+  $("#ch-sub").textContent=n?(fut<tot?fmt(fut)+" still to come, "+fmt(tot-fut)+" already paid.":"All still to come."):"Enter a birth or due date to see the total.";
+  $("#ch-bar").innerHTML=AK.filter(function(a){return by[a]}).map(function(a){return '<i style="width:'+(by[a]/tot*100)+'%;background:var('+ACC[a][1]+')"></i>'}).join("");
+  $("#ch-leg").innerHTML=AK.filter(function(a){return by[a]}).map(function(a){return '<div><i style="background:var('+ACC[a][1]+')"></i>'+ACC[a][0]+' <b>'+fmt(by[a])+'</b></div>'}).join("");
+  books();todo();draw();
+}
+function books(){
+  $("#ch-books").innerHTML=R.map(function(r,i){var nm=esc(r.k.name||"Child "+(i+1));
+    if(!r.items.length)return '<div class="ch-book"><div class="bh"><h4>'+nm+'</h4></div><p class="sub" style="margin:0">'+esc(r.err||"")+'</p></div>';
+    var t=0,rows=[],cc=[],ed=[];r.items.forEach(function(x){t+=x.amt;if(x.cc)cc.push(x);else if(x.ed)ed.push(x);else rows.push(x)});
+    if(cc.length)rows.push({lbl:"Child Credits",acct:"cash",amt:cc.length*2000,when:"$2,000 a year, "+cc.length+" year"+(cc.length>1?"s":"")+" ("+cc[0].cc+" to "+cc[cc.length-1].cc+")",note:cc[0].cc===2026?"2026 credits paid by 30 Apr 2027; later ones on each birthday":"Paid on each birthday",paid:cc.every(function(x){return x.paid}),date:cc[0].date});
+    if(ed.length)rows.push({lbl:"Edusave (about)",acct:"edu",amt:ed.length*250,when:"Primary and secondary school, "+(r.by+7)+" to "+(r.by+16),paid:false,date:ed[0].date});
+    rows.sort(function(a,b){return a.date-b.date});
+    return '<div class="ch-book"><div class="bh"><div><h4>'+nm+'</h4><span>'+(r.b>TODAY?"Due ":"Born ")+ds(r.b)+' · '+ord(r.o)+' child</span></div><b>'+fmt(t)+'</b></div>'+
+      '<div style="overflow-x:auto"><table class="ch-t"><thead><tr><th>Payout</th><th>Goes to</th><th>When</th><th class="n">Amount</th><th>Status</th></tr></thead><tbody>'+
+      rows.map(function(x){var s=x.part?"Part paid":x.paid?"Paid":"To come";return '<tr><td><b>'+esc(x.lbl)+'</b>'+(x.note?'<small>'+esc(x.note)+'</small>':"")+'</td><td><span class="ch-ac"><i style="background:var('+ACC[x.acct][1]+')"></i>'+ACC[x.acct][0]+'</span></td><td>'+esc(x.when)+'</td><td class="n">'+fmt(x.amt)+'</td><td><span class="ch-st'+(s==="Paid"?" done":"")+'">'+s+'</span></td></tr>'}).join("")+
+      '<tr class="tot"><td>Total</td><td></td><td></td><td class="n">'+fmt(t)+'</td><td></td></tr></tbody></table></div></div>'}).join("");
+}
+function todo(){
+  var v=R.filter(function(r){return r.items.length}),T=[],nm=function(a){return esc(a.map(function(r){return r.k.name||"your child"}).join(", "))};
+  if(!v.length){$("#ch-todo").innerHTML='<p class="sub" style="margin:0">Add a child to see the steps.</p>';return}
+  if(TODAY<NEW)T.push(["By 1 Apr 2027","Set up each child's PayNow","Link the child's NRIC or birth certificate number to a bank account in the child's name, or a joint account with you, in your bank app. Do not link it to the CDA. Cash payouts start in April 2027."]);
+  else T.push(["Now","Check each child's PayNow","Cash payouts go to the bank account linked to the child's PayNow ID, not the CDA."]);
+  var un=v.filter(function(r){return r.b>TODAY});if(un.length)T.push(["After birth","Register the birth and enrol","For "+nm(un)+": apply for the scheme with the birth registration on LifeSG. This opens the CDA and starts the payouts. Then link the child's PayNow ID."]);
+  var ea=v.filter(function(r){return r.k._old});if(ea.length)T.push(["By 30 Sep 2027","Save into the CDA for the higher match","The old matching cap still applies until 30 Sep 2027 for "+nm(ea)+". After that, every child's cap drops to $5,000."]);
+  var sh=v.filter(function(r){return r.k._cap&&(+r.k.save||0)<r.k._cap});if(sh.length)T.push(["Before age 12","Save enough to get the full match","For "+nm(sh)+", the planned savings are below the matching cap, so some free money is left unclaimed. The CDA stays open until the end of the year the child turns 12."]);
+  var pr=v.filter(function(r){return r.b<=TODAY&&r.b<NEW});if(pr.length)T.push(["Check","Confirm benefits on LifeSG","Children already in the Baby Bonus Scheme move to the new package automatically. Check the amounts in the LifeSG app."]);
+  $("#ch-todo").innerHTML=T.map(function(t){return '<div class="ch-task'+(t[0]==="Check"?" ok":"")+'"><div class="d">'+t[0]+'</div><div><b>'+t[1]+'</b><span>'+t[2]+'</span></div></div>'}).join("");
+}
+var svg=$("#ch-chart");
+function draw(){
+  var W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  var all=[].concat.apply([],R.map(function(r){return r.items}));if(!all.length){svg.innerHTML="";return}
+  var y0=Math.min.apply(null,all.map(function(x){return x.yr})),y1=Math.max.apply(null,all.map(function(x){return x.yr})),yrs=[],st={},y;
+  for(y=y0;y<=y1;y++){yrs.push(y);st[y]={_p:0,_n:0}}
+  all.forEach(function(x){var s=st[x.yr];s[x.acct]=(s[x.acct]||0)+x.amt;s._n++;if(x.paid)s._p++});
+  var mx=Math.max.apply(null,yrs.map(function(y){return AK.reduce(function(s,a){return s+(st[y][a]||0)},0)}).concat([1])),L=46,B=H-24,T=10,cw=(W-L-4)/yrs.length,bw=Math.max(3,cw*0.68),sm=W<520;
+  var step=[1000,2000,5000,10000,20000,50000].filter(function(s){return mx/s<=5})[0]||100000,o="";
+  for(var v=0;v<=mx+1;v+=step){var gy=B-(B-T)*v/mx;o+='<line x1="'+L+'" x2="'+W+'" y1="'+gy+'" y2="'+gy+'" stroke="var(--line)"/><text x="'+(L-6)+'" y="'+(gy+4)+'" text-anchor="end" font-size="11" fill="var(--muted)">'+fmtK(v)+'</text>'}
+  var lab=Math.ceil(yrs.length/(sm?5:10));
+  yrs.forEach(function(y,i){var top=B,x=L+i*cw+(cw-bw)/2,past=st[y]._p&&st[y]._p===st[y]._n;
+    AK.forEach(function(a){var val=st[y][a]||0;if(!val)return;var h=(B-T)*val/mx;top-=h;o+='<rect x="'+x+'" y="'+top+'" width="'+bw+'" height="'+Math.max(0,h-1)+'" rx="2" fill="var('+ACC[a][1]+')" opacity="'+(past?0.38:1)+'"><title>'+y+' '+ACC[a][0]+': '+fmt(val)+'</title></rect>'});
+    if(i%lab===0||i===yrs.length-1)o+='<text x="'+(x+bw/2)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" fill="var(--muted)">'+(sm?"'"+String(y).slice(2):y)+'</text>'});
+  svg.innerHTML=o;
+}
+var chRO=new ResizeObserver(draw);chRO.observe(svg);
+$("#ch-copy").addEventListener("click",function(){
+  var L=["Government support for your children (rules as at 4 Dec 2026)",""];
+  R.filter(function(r){return r.items.length}).forEach(function(r,i){var t=0,g={};r.items.forEach(function(x){t+=x.amt;g[x.lbl]=(g[x.lbl]||0)+x.amt});
+    L.push((r.k.name||"Child "+(i+1))+" ("+(r.b>TODAY?"due ":"born ")+ds(r.b)+", "+ord(r.o)+" child): "+fmt(t));Object.keys(g).forEach(function(l){L.push("  - "+l+": "+fmt(g[l]))});L.push("")});
+  L.push("Set up each child's PayNow (NRIC / birth cert no.) before 1 Apr 2027. Do not link it to the CDA.","","General information only, not financial advice.");
+  var t=$("#ch-toast");if(!navigator.clipboard){t.textContent="Copy is blocked here.";return}
+  navigator.clipboard.writeText(L.join("\n")).then(function(){t.textContent="Copied. Paste it into a message."},function(){t.textContent="Copy is blocked here."})});
+drawInputs();render();
+})();
+</script>
+
 </body>
 </html>
