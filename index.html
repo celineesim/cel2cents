@@ -1852,8 +1852,8 @@ function calc(k){
   var fsg=b>=NEW?5000:b>=LFS?(o>=3?10000:5000):b>=BB23?5000:b>=D(2016,3,24)?3000:0;
   add("CDA First Step Grant","cda",fsg,"When the CDA opens",b,fsg===10000?"Large Families Scheme rate":"");
   k._cap=0;k._old=0;
-  if(by>=2015){var old=(b>=BB23&&b<NEW)?OLDCAP[o-1]:0,early=old>5000&&TODAY<=CAPDL,cap=early?old:5000,sv=Math.max(0,+k.save||0),last=D(by+12,12,31);
-    add("CDA matching on your savings","cda",Math.min(sv,cap),early?"As you save; up to "+fmt(old)+" if saved by 30 Sep 2027, else $5,000":"As you save, until Dec "+(by+12),TODAY>last?last:(b>TODAY?b:TODAY),sv<cap?"Save "+fmt(cap-sv)+" more to get the full "+fmt(cap):"");
+  if(by>=2015){var old=(b>=BB23&&b<NEW)?OLDCAP[o-1]:0,early=old>5000&&TODAY<=CAPDL,cap=early?old:5000,sv=Math.max(0,+k.save||0),last=D(by+16,12,31);
+    add("CDA matching on your savings","cda",Math.min(sv,cap),early?"As you save; up to "+fmt(old)+" if saved by 30 Sep 2027, else $5,000":"As you save, until Dec "+(by+16),TODAY>last?last:(b>TODAY?b:TODAY),sv<cap?"Save "+fmt(cap-sv)+" more to get the full "+fmt(cap):"");
     k._cap=cap;k._old=early?old:0}
   var mgn=b>=MGN5?5000:b>=D(2015,1,1)?4000:b>=D(2012,8,26)?3000:0;
   add("MediSave Grant for Newborns","ms",mgn,"At birth, into the child's MediSave",b);
@@ -1918,7 +1918,7 @@ function todo(){
   else T.push(["Now","Check each child's PayNow","Cash payouts go to the bank account linked to the child's PayNow ID, not the CDA."]);
   var un=v.filter(function(r){return r.b>TODAY});if(un.length)T.push(["After birth","Register the birth and enrol","For "+nm(un)+": apply for the scheme with the birth registration on LifeSG. This opens the CDA and starts the payouts. Then link the child's PayNow ID."]);
   var ea=v.filter(function(r){return r.k._old});if(ea.length)T.push(["By 30 Sep 2027","Save into the CDA for the higher match","The old matching cap still applies until 30 Sep 2027 for "+nm(ea)+". After that, every child's cap drops to $5,000."]);
-  var sh=v.filter(function(r){return r.k._cap&&(+r.k.save||0)<r.k._cap});if(sh.length)T.push(["Before age 12","Save enough to get the full match","For "+nm(sh)+", the planned savings are below the matching cap, so some free money is left unclaimed. The CDA stays open until the end of the year the child turns 12."]);
+  var sh=v.filter(function(r){return r.k._cap&&(+r.k.save||0)<r.k._cap});if(sh.length)T.push(["Before age 16","Save enough to get the full match","For "+nm(sh)+", the planned savings are below the matching cap, so some free money is left unclaimed. The CDA stays open until the end of the year the child turns 16."]);
   var pr=v.filter(function(r){return r.b<=TODAY&&r.b<NEW});if(pr.length)T.push(["Check","Confirm benefits on LifeSG","Children already in the Baby Bonus Scheme move to the new package automatically. Check the amounts in the LifeSG app."]);
   $("#ch-todo").innerHTML=T.map(function(t){return '<div class="ch-task'+(t[0]==="Check"?" ok":"")+'"><div class="d">'+t[0]+'</div><div><b>'+t[1]+'</b><span>'+t[2]+'</span></div></div>'}).join("");
 }
