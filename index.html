@@ -834,6 +834,87 @@ table.ch-t tr.tot td{font-weight:800;border-bottom:0}
     <div id="ch-todo"></div>
   </div>
 
+  <style>
+  .ch-zero{background:var(--good-soft);border-radius:14px;padding:14px 16px;font-size:15px;margin-bottom:16px}
+  .ch-steps{counter-reset:s;display:grid;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+  .ch-steps li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:15px}
+  .ch-steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
+  .ch-steps small{display:block;color:var(--muted);font-size:13.5px}
+  table.ch-t td.best{color:var(--good);font-weight:800}
+  .ch-h3{font-size:17px;margin:20px 0 6px}
+  .ch-tax .grid .inp{background:var(--soft)}
+  .ch-seg{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);margin-top:6px}
+  .ch-seg button{border:0;background:transparent;padding:9px 14px;font-weight:700;font-size:14px;min-height:40px}
+  .ch-seg button.on{background:var(--brand);color:#fff}
+  .ch-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
+  .ch-tiles div{background:var(--soft);border-radius:14px;padding:14px}
+  .ch-tiles b{display:block;font-family:"Fraunces",serif;font-size:26px;color:var(--brand);line-height:1.1}
+  .ch-tiles span{font-size:13.5px;color:var(--muted)}
+  .ch-warn{background:var(--warn-soft);border-left:4px solid var(--warn);border-radius:10px;padding:10px 14px;font-size:14.5px;margin-top:10px}
+  .ch-claim{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:10px;padding:12px 16px;font-size:15px;margin-top:14px}
+  .ch-claim ol{margin:6px 0 0;padding-left:20px}.ch-claim li{margin:4px 0}
+  </style>
+  <div class="card">
+    <div class="step"><b>5</b><h2>How the accounts work</h2></div>
+    <div class="ch-zero"><b>Put $0 into the CDA? You still get almost everything.</b> The First Step Grant goes in without any deposit, and the Baby Gift, Child Credits, MediSave grants and PSEA top-up don't depend on the CDA. Only the matching is $0, because the government matches only what you deposit. You can start saving at any time until the CDA closes.</div>
+    <ol class="ch-steps">
+      <li><div>Enrol the child on LifeSG<small>Apply together with the birth registration. Children already in the Baby Bonus Scheme move to the new package automatically.</small></div></li>
+      <li><div>Open the CDA at POSB, OCBC or UOB<small>The bank opens a Child Savings Account (CSA) at the same time. Pick the bank by CDA interest rate (below).</small></div></li>
+      <li><div>The First Step Grant arrives within 2 weeks<small>No deposit needed.</small></div></li>
+      <li><div>Link the child's PayNow to the CSA or another account in the child's name<small>OCBC tags it to the CSA for you. Never link PayNow to the CDA. Do this before 1 Apr 2027.</small></div></li>
+      <li><div>Save into the CDA to get the matching<small>Up to the old cap until 30 Sep 2027, then $5,000. The CDA stays open until the end of the year the child turns 16, then any balance moves to the PSEA.</small></div></li>
+    </ol>
+    <div style="overflow-x:auto"><table class="ch-t">
+      <thead><tr><th></th><th>CSA (Child Savings Account)</th><th>CDA (Child Development Account)</th></tr></thead>
+      <tbody>
+        <tr><td><b>What it is</b></td><td>A normal joint savings account, parent and child</td><td>A special account with spending rules</td></tr>
+        <tr><td><b>What goes in</b></td><td>Baby Bonus Cash Gift, bursaries and awards, financial assistance; usually the PayNow cash payouts</td><td>First Step Grant, your savings, government matching</td></tr>
+        <tr><td><b>Withdraw cash?</b></td><td>Yes</td><td>No</td></tr>
+        <tr><td><b>Spend on</b></td><td>Anything</td><td>Approved preschool and healthcare costs (such as clinic and hospital bills) of the child or siblings, at approved institutions</td></tr>
+        <tr><td><b>Closes</b></td><td>Stays open</td><td>End of the year the child turns 16; balance moves to the PSEA</td></tr>
+      </tbody></table></div>
+    <h3 class="ch-h3">Which bank pays the most CDA interest?</h3>
+    <div style="overflow-x:auto"><table class="ch-t">
+      <thead><tr><th>Balance</th><th class="n">POSB</th><th class="n">OCBC</th><th class="n">UOB</th></tr></thead>
+      <tbody>
+        <tr><td>First $10,000</td><td class="n">1.00%</td><td class="n">1.20%</td><td class="n">1.00%</td></tr>
+        <tr><td>$10,000 to $25,000</td><td class="n">2.00%</td><td class="n">2.40%</td><td class="n">1.00%</td></tr>
+        <tr><td>$25,000 to $50,000</td><td class="n">2.00%</td><td class="n">2.40%</td><td class="n">2.00%</td></tr>
+        <tr><td>Above $50,000</td><td class="n">0.05%</td><td class="n">2.40%</td><td class="n">0.05%</td></tr>
+      </tbody></table></div>
+    <div id="ch-int" style="margin-top:10px"></div>
+    <p class="foot">Rates from each bank's website as at 4 Dec 2026, a year. Banks change rates; check before opening. You can switch banks later and keep the government money.</p>
+  </div>
+
+  <div class="card ch-tax">
+    <div class="step"><b>6</b><h2>Tax savings for parents</h2></div>
+    <p class="sub">Three child tax breaks, on top of the payouts. Enter each parent's taxable income to see the tax saved in a year.</p>
+    <div class="grid g3">
+      <label class="f">Mother's earned income <small>a year</small><div class="inp"><span>$</span><input id="tx-me" inputmode="numeric" placeholder="e.g. 72000"></div></label>
+      <label class="f">Mother's taxable income <small>before child reliefs</small><div class="inp"><span>$</span><input id="tx-mt" inputmode="numeric" placeholder="e.g. 56000"></div></label>
+      <label class="f">Father's taxable income <small>before child reliefs</small><div class="inp"><span>$</span><input id="tx-ft" inputmode="numeric" placeholder="e.g. 60000"></div></label>
+    </div>
+    <p class="foot" style="margin-top:6px">Taxable income: income after CPF and other reliefs. For an employee, roughly 80% of salary. The last Notice of Assessment shows it.</p>
+    <div class="f" style="margin-top:12px">Qualifying Child Relief claimed by</div>
+    <div class="ch-seg" id="tx-q"><button data-v="auto" class="on">Best split</button><button data-v="f">Father</button><button data-v="m">Mother</button><button data-v="h">50 / 50</button></div>
+    <div id="ch-taxout"></div>
+    <div class="ch-claim"><b>The mother must claim it. It isn't automatic the first time.</b>
+      <ol>
+        <li>When filing tax (1 Mar to 18 Apr), log in to myTax Portal and go to "File Income Tax Return".</li>
+        <li>Under "4. Deductions, Tax Reliefs and Rebates", select "Add New" then "Child".</li>
+        <li>Mother: choose "Yes" for Working Mother's Child Relief. Each parent enters their share of the Qualifying Child Relief, and the agreed share of the Parenthood Tax Rebate.</li>
+        <li>From the next year, the reliefs are pre-filled. Change them only if the split changes.</li>
+      </ol></div>
+    <details class="more ch-notes"><summary>The rules</summary><ul>
+      <li><b>Qualifying Child Relief (QCR):</b> $4,000 a year for each child under 16, or older and studying full time, with income of $8,000 or less. Either parent can claim it, or they can split it.</li>
+      <li><b>Working Mother's Child Relief (WMCR):</b> for working mothers only. Children who became Singapore Citizens from 1 Jan 2024: $8,000 (1st), $10,000 (2nd), $12,000 (3rd and later). Earlier children: 15%, 20% and 25% of her earned income, capped at 100% of earned income in total.</li>
+      <li><b>Caps:</b> QCR plus WMCR is capped at $50,000 per child, and the WMCR is cut first. All of one person's reliefs together are capped at $80,000 a year.</li>
+      <li><b>Parenthood Tax Rebate (PTR):</b> a one-off credit against tax: $5,000 (1st), $10,000 (2nd), $20,000 (each later child). Parents share it as they agree. Any amount not used carries forward to later years.</li>
+      <li><b>Also:</b> Grandparent Caregiver Relief of $3,000 for a working mother whose child is looked after by a grandparent living in Singapore who earns $8,000 a year or less.</li>
+      <li>The estimate uses the resident tax rates from YA 2024 and the children already born. It ignores the one-off personal tax rebates. Source: <a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-savings-for-married-couples-and-families">IRAS: tax savings for married couples and families</a>.</li>
+    </ul></details>
+  </div>
+
   <div class="card">
     <div class="step"><b>+</b><h2>Where the money goes</h2></div>
     <p class="sub">Not all of it is cash. Each account has its own spending rules.</p>
@@ -846,7 +927,7 @@ table.ch-t tr.tot td{font-weight:800;border-bottom:0}
     </div>
     <details class="more ch-notes"><summary>Not counted, and assumptions</summary>
       <ul>
-        <li>Not counted: preschool subsidies (full-day childcare falls to $150 a month and infant care to $300 by 2030), tax reliefs, childcare leave, housing support, and further large-family support still to be announced.</li>
+        <li>Not counted in the total: preschool subsidies (full-day childcare falls to $150 a month and infant care to $300 by 2030), tax reliefs (see step 6), childcare leave, housing support, and further large-family support still to be announced.</li>
         <li>Children born 14 Feb 2023 to 31 Mar 2027 get $10,000 in total from the Baby Bonus Cash Gift plus the April 2027 top-up. If they already got more, they keep it.</li>
         <li>The Baby Gift is shown as two equal tranches within 12 months of birth.</li>
         <li>Edusave is the government's estimate of about $2,500, shown only for children not yet in primary school.</li>
@@ -1897,7 +1978,7 @@ function render(){
   $("#ch-sub").textContent=n?(fut<tot?fmt(fut)+" still to come, "+fmt(tot-fut)+" already paid.":"All still to come."):"Enter a birth or due date to see the total.";
   $("#ch-bar").innerHTML=AK.filter(function(a){return by[a]}).map(function(a){return '<i style="width:'+(by[a]/tot*100)+'%;background:var('+ACC[a][1]+')"></i>'}).join("");
   $("#ch-leg").innerHTML=AK.filter(function(a){return by[a]}).map(function(a){return '<div><i style="background:var('+ACC[a][1]+')"></i>'+ACC[a][0]+' <b>'+fmt(by[a])+'</b></div>'}).join("");
-  books();todo();draw();
+  books();todo();draw();accts();tax();
 }
 function books(){
   $("#ch-books").innerHTML=R.map(function(r,i){var nm=esc(r.k.name||"Child "+(i+1));
@@ -1919,6 +2000,7 @@ function todo(){
   var un=v.filter(function(r){return r.b>TODAY});if(un.length)T.push(["After birth","Register the birth and enrol","For "+nm(un)+": apply for the scheme with the birth registration on LifeSG. This opens the CDA and starts the payouts. Then link the child's PayNow ID."]);
   var ea=v.filter(function(r){return r.k._old});if(ea.length)T.push(["By 30 Sep 2027","Save into the CDA for the higher match","The old matching cap still applies until 30 Sep 2027 for "+nm(ea)+". After that, every child's cap drops to $5,000."]);
   var sh=v.filter(function(r){return r.k._cap&&(+r.k.save||0)<r.k._cap});if(sh.length)T.push(["Before age 16","Save enough to get the full match","For "+nm(sh)+", the planned savings are below the matching cap, so some free money is left unclaimed. The CDA stays open until the end of the year the child turns 16."]);
+  T.push(["1 Mar to 18 Apr","Claim the child tax reliefs","In the first tax filing after the birth, the mother adds Working Mother's Child Relief, and the parents add the Qualifying Child Relief and Parenthood Tax Rebate. They are not automatic the first time. See step 6."]);
   var pr=v.filter(function(r){return r.b<=TODAY&&r.b<NEW});if(pr.length)T.push(["Check","Confirm benefits on LifeSG","Children already in the Baby Bonus Scheme move to the new package automatically. Check the amounts in the LifeSG app."]);
   $("#ch-todo").innerHTML=T.map(function(t){return '<div class="ch-task'+(t[0]==="Check"?" ok":"")+'"><div class="d">'+t[0]+'</div><div><b>'+t[1]+'</b><span>'+t[2]+'</span></div></div>'}).join("");
 }
@@ -1938,6 +2020,53 @@ function draw(){
     if(i%lab===0||i===yrs.length-1)o+='<text x="'+(x+bw/2)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" fill="var(--muted)">'+(sm?"'"+String(y).slice(2):y)+'</text>'});
   svg.innerHTML=o;
 }
+/* ---------- CDA interest by bank ---------- */
+function bankInt(b){return {POSB:Math.min(b,10000)*.01+Math.min(Math.max(b-10000,0),40000)*.02+Math.max(b-50000,0)*.0005,
+  OCBC:Math.min(b,10000)*.012+Math.max(b-10000,0)*.024,UOB:Math.min(b,25000)*.01+Math.min(Math.max(b-25000,0),25000)*.02+Math.max(b-50000,0)*.0005}}
+function accts(){
+  var v=R.filter(function(r){return r.items.length});
+  if(!v.length){$("#ch-int").innerHTML="";return}
+  var rows=v.map(function(r,i){var bal=(+r.k.save||0);r.items.forEach(function(x){if(x.acct==="cda")bal+=x.amt});
+    var I=bankInt(bal),best=Object.keys(I).reduce(function(a,b){return I[b]>I[a]?b:a});
+    return '<tr><td><b>'+esc(r.k.name||"Child "+(i+1))+'</b><small>CDA of '+fmt(bal)+' (grant + savings + matching)</small></td>'+["POSB","OCBC","UOB"].map(function(k){return '<td class="n'+(k===best?' best':'')+'">'+fmt(I[k])+'</td>'}).join("")+'</tr>'}).join("");
+  $("#ch-int").innerHTML='<div style="overflow-x:auto"><table class="ch-t"><thead><tr><th>Interest in a year, at full balance</th><th class="n">POSB</th><th class="n">OCBC</th><th class="n">UOB</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+
+/* ---------- parents' tax reliefs ---------- */
+var BR=[[20000,0],[10000,.02],[10000,.035],[40000,.07],[40000,.115],[40000,.15],[40000,.18],[40000,.19],[40000,.195],[40000,.2],[180000,.22],[500000,.23],[1e15,.24]];
+function taxOf(ci){var t=0,r=Math.max(0,ci);for(var i=0;i<BR.length&&r>0;i++){var s=Math.min(r,BR[i][0]);t+=s*BR[i][1];r-=s}return t}
+var TX={me:"",mt:"",ft:"",q:"auto"};try{var tx0=JSON.parse(localStorage.getItem("cc_kidtax"));if(tx0)TX=Object.assign(TX,tx0)}catch(e){}
+["me","mt","ft"].forEach(function(k){var el=$("#tx-"+k);el.value=TX[k]||"";el.addEventListener("input",function(){TX[k]=String(el.value).replace(/[^0-9]/g,"");try{localStorage.setItem("cc_kidtax",JSON.stringify(TX))}catch(e){}tax()})});
+document.querySelectorAll("#tx-q button").forEach(function(b){b.classList.toggle("on",b.dataset.v===TX.q);b.addEventListener("click",function(){TX.q=b.dataset.v;document.querySelectorAll("#tx-q button").forEach(function(x){x.classList.toggle("on",x===b)});try{localStorage.setItem("cc_kidtax",JSON.stringify(TX))}catch(e){}tax()})});
+function tax(){
+  var out=$("#ch-taxout"),v=R.filter(function(r){return r.items.length});
+  var born=v.filter(function(r){return r.b<=TODAY&&TY-r.by<16});
+  if(!v.length){out.innerHTML='<p class="foot">Add a child above.</p>';return}
+  var me=+TX.me||0,mt=+TX.mt||0,ft=+TX.ft||0,ptrA=[5000,10000,20000,20000,20000];
+  var kidsT=(born.length?born:v).map(function(r,i){var fixed=r.b>=D(2024,1,1),pc=[.15,.2,.25,.25,.25][r.o-1];
+    return {r:r,nm:r.k.name||"Child "+(i+1),fixed:fixed,w:fixed?[8000,10000,12000,12000,12000][r.o-1]:pc*me,pc:fixed?0:pc,ptr:ptrA[r.o-1]}});
+  // % based WMCR: total capped at 100% of earned income
+  var pcT=0;kidsT.forEach(function(k){if(!k.fixed){var room=Math.max(0,1-pcT);if(k.pc>room)k.w=room*me;pcT+=k.pc}});
+  if(me<=0)kidsT.forEach(function(k){k.w=0});
+  function run(mode){var Mr=0,Fr=0,rows=kidsT.map(function(k){var qm=mode==="m"?4000:mode==="h"?2000:0,qf=4000-qm,w=Math.max(0,Math.min(k.w,50000-4000));Mr+=qm+w;Fr+=qf;return {k:k,qm:qm,qf:qf,w:w}});
+    var Mc=Math.min(Mr,80000),Fc=Math.min(Fr,80000),sm=taxOf(mt)-taxOf(mt-Mc),sf=taxOf(ft)-taxOf(ft-Fc);return {rows:rows,Mr:Mr,Fr:Fr,sm:sm,sf:sf,s:sm+sf,mode:mode}}
+  var opts=["f","m","h"].map(run),best=opts.reduce(function(a,b){return b.s>a.s+0.5?b:a}),cur=TX.q==="auto"?best:opts.filter(function(o){return o.mode===TX.q})[0];
+  var who={f:"the father",m:"the mother",h:"both, 50 / 50"},has=mt>0||ft>0;
+  var tbl='<div style="overflow-x:auto;margin-top:14px"><table class="ch-t"><thead><tr><th>Child</th><th class="n">QCR, father</th><th class="n">QCR, mother</th><th class="n">WMCR, mother</th><th class="n">PTR, one-off</th></tr></thead><tbody>'+
+    cur.rows.map(function(x){return '<tr><td><b>'+esc(x.k.nm)+'</b><small>'+(x.k.fixed?"Fixed WMCR (Singapore Citizen from 2024)":"WMCR "+Math.round(x.k.pc*100)+"% of mother's earned income")+(x.k.r.b>TODAY?" · from the year after birth":"")+'</small></td><td class="n">'+fmt(x.qf)+'</td><td class="n">'+fmt(x.qm)+'</td><td class="n">'+(me>0?fmt(x.w):'<small>needs earned income</small>')+'</td><td class="n">'+fmt(x.k.ptr)+'</td></tr>'}).join("")+
+    '<tr class="tot"><td>Total</td><td class="n">'+fmt(cur.Fr)+'</td><td class="n">'+fmt(cur.rows.reduce(function(a,x){return a+x.qm},0))+'</td><td class="n">'+fmt(cur.rows.reduce(function(a,x){return a+x.w},0))+'</td><td class="n">'+fmt(kidsT.reduce(function(a,k){return a+k.ptr},0))+'</td></tr></tbody></table></div>';
+  var tiles="";
+  if(has){tiles='<div class="ch-tiles"><div><b>'+fmt(cur.s)+'</b><span>tax saved a year by the reliefs</span></div><div><b>'+fmt(cur.sm)+'</b><span>mother\'s share</span></div><div><b>'+fmt(cur.sf)+'</b><span>father\'s share</span></div><div><b>'+fmt(kidsT.reduce(function(a,k){return a+k.ptr},0))+'</b><span>Parenthood Tax Rebate, used against tax until it runs out</span></div></div>';
+    var yrs=(taxOf(mt-Math.min(cur.Mr,80000))+taxOf(ft-Math.min(cur.Fr,80000)));
+    tiles+='<p style="margin:0;font-size:15px">'+(TX.q==="auto"?'Best split: QCR to <b>'+who[best.mode]+'</b>.':'QCR to <b>'+who[cur.mode]+'</b>.'+(best.s>cur.s+0.5?' Giving it to '+who[best.mode]+' saves '+fmt(best.s-cur.s)+' more a year.':' This is the best split.'))+
+      (yrs>0?' After the reliefs, the two of you pay about '+fmt(yrs)+' tax a year, so the rebate covers roughly '+Math.max(1,Math.ceil(kidsT.reduce(function(a,k){return a+k.ptr},0)/yrs))+' year'+(Math.ceil(kidsT.reduce(function(a,k){return a+k.ptr},0)/yrs)>1?"s":"")+' of tax.':' After the reliefs, no tax is left to pay, so the rebate carries forward.')+'</p>'}
+  else tiles='<p class="foot" style="margin-top:12px">Enter the incomes above to see the tax saved.</p>';
+  var warn="";
+  if(cur.Mr>60000)warn+='<div class="ch-warn">The mother\'s child reliefs are '+fmt(cur.Mr)+'. With her CPF and other reliefs she may reach the $80,000 cap. Give the QCR to the father.</div>';
+  if(kidsT.some(function(k){return !k.fixed&&k.w>46000}))warn+='<div class="ch-warn">For at least one child, QCR plus WMCR reaches the $50,000 per-child cap, so part of the WMCR is lost.</div>';
+  out.innerHTML=tiles+tbl+warn;
+}
+
 var chRO=new ResizeObserver(draw);chRO.observe(svg);
 $("#ch-copy").addEventListener("click",function(){
   var L=["Government support for your children (rules as at 4 Dec 2026)",""];
