@@ -853,6 +853,7 @@ table.ch-t tr.tot td{font-weight:800;border-bottom:0}
   .ch-warn{background:var(--warn-soft);border-left:4px solid var(--warn);border-radius:10px;padding:10px 14px;font-size:14.5px;margin-top:10px}
   .ch-claim{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:10px;padding:12px 16px;font-size:15px;margin-top:14px}
   .ch-claim ol{margin:6px 0 0;padding-left:20px}.ch-claim li{margin:4px 0}
+  .ch-pn{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:8px}.ch-pn summary{color:var(--ink);font-size:15px}.ch-pn ol{margin:8px 0 2px;padding-left:20px;font-size:14.5px}.ch-pn li{margin:5px 0}.ch-pn code{background:var(--soft);border-radius:6px;padding:1px 6px;font-size:13px;overflow-wrap:anywhere}
   </style>
   <div class="card">
     <div class="step"><b>5</b><h2>How the accounts work</h2></div>
@@ -864,6 +865,26 @@ table.ch-t tr.tot td{font-weight:800;border-bottom:0}
       <li><div>Link the child's PayNow to the CSA or another account in the child's name<small>OCBC tags it to the CSA for you. Never link PayNow to the CDA. Do this before 1 Apr 2027.</small></div></li>
       <li><div>Save into the CDA to get the matching<small>Up to the old cap until 30 Sep 2027, then $5,000. The CDA stays open until the end of the year the child turns 16, then any balance moves to the PSEA.</small></div></li>
     </ol>
+    <h3 class="ch-h3" id="ch-paynow">How to set up the child's PayNow</h3>
+    <p class="sub" style="margin:0 0 10px">You need the child's birth certificate number (from the digital birth certificate on ICA's website) and a bank account in the child's name or a joint account with the child, such as the CSA. Never use the CDA. Payouts can't go to a parent's PayNow instead. Do it before 1 Apr 2027.</p>
+    <details class="more ch-pn" open><summary>POSB / DBS</summary><ol>
+      <li>The account must be a joint-alternate or trust account with the child (for example, the CSA or POSBKids), and the child must be under 16.</li>
+      <li>In the digibank app or website, open <b>digibot</b> and search "PayNow for child". Or use the <a href="https://www.dbs.com.sg/personal/support/bank-ssb-paynow-register-child-profile.html">DBS guide link</a>.</li>
+      <li>Tap <b>Yes</b> to go ahead, and log in with digibank or your ATM card and PIN.</li>
+      <li>Choose the account to link, then confirm the child's NRIC or birth certificate number.</li>
+      <li>The screen shows the registration status. Done.</li></ol></details>
+    <details class="more ch-pn"><summary>OCBC</summary><ol>
+      <li>If the CDA is with OCBC, you may not need to do anything: OCBC links the child's birth certificate number to the CSA for you. Check it with step 4.</li>
+      <li>Otherwise, use a joint account with the child (under 16). In the OCBC app, go to <b>Customer service</b>, then <b>Link or Manage PayNow</b>.</li>
+      <li>Or send an SMS to <b>72323</b>: <code>REGN parent's-NRIC last-6-digits-of-joint-account child's-birth-cert-no</code>. Example: <code>REGN S1234567A 123456 T7654321B</code></li>
+      <li>To check, SMS 72323: <code>ENQN parent's-NRIC child's-birth-cert-no</code></li></ol></details>
+    <details class="more ch-pn"><summary>UOB</summary><ol>
+      <li>Use the child's CSA (a UOB Uniplus joint account) or another joint account with the child.</li>
+      <li>In UOB TMRW, tap <b>PayNow</b>, then <b>Manage</b>, and register the child's NRIC or birth certificate number to that account.</li>
+      <li>Or send an SMS to <b>71423</b>: <code>PAYNOW child's-birth-cert-no last-4-digits-of-account NRIC</code>. Type the word NRIC at the end, as it is. Example: <code>PAYNOW T1234567E 8888 NRIC</code></li>
+      <li>If the number is already linked at another bank, de-register it there first.</li></ol></details>
+    <p class="foot" style="margin-top:10px"><b>Check it worked:</b> in any bank app, start a PayNow transfer to the child's NRIC or birth certificate number. If it is set up, the child's PayNow name shows. Don't send the money. Government guide: <a href="https://go.gov.sg/setup-paynow">go.gov.sg/setup-paynow</a>.</p>
+    <h3 class="ch-h3">CSA vs CDA</h3>
     <div style="overflow-x:auto"><table class="ch-t">
       <thead><tr><th></th><th>CSA (Child Savings Account)</th><th>CDA (Child Development Account)</th></tr></thead>
       <tbody>
@@ -1969,7 +1990,7 @@ $("#ch-add").addEventListener("click",function(){kids.push({name:"",dob:"",order
 var R=[];
 function render(){
   R=kids.map(function(k){var c=calc(k);c.k=k;return c});
-  kids.forEach(function(k,i){var h=$("#ch-cap-"+i);if(h)h.textContent=k._cap?"Matching cap "+fmt(k._cap)+(k._old?" if you save it by 30 Sep 2027; $5,000 after that":"")+". You save, the government adds the same.":""});
+  kids.forEach(function(k,i){var h=$("#ch-cap-"+i);if(h)h.textContent=k._cap?"Matching cap "+fmt(k._cap)+(k._old?" if you save it by 30 Sep 2027; $5,000 after that":"")+". Each $1 you save adds $1 of matching, so the total support goes up by what you save, up to the cap.":""});
   var all=[].concat.apply([],R.map(function(r){return r.items})),tot=0,fut=0,by={};
   all.forEach(function(x){tot+=x.amt;if(!x.paid)fut+=x.amt;by[x.acct]=(by[x.acct]||0)+x.amt});
   var v=R.filter(function(r){return r.items.length}),n=v.length;
@@ -1995,7 +2016,7 @@ function books(){
 function todo(){
   var v=R.filter(function(r){return r.items.length}),T=[],nm=function(a){return esc(a.map(function(r){return r.k.name||"your child"}).join(", "))};
   if(!v.length){$("#ch-todo").innerHTML='<p class="sub" style="margin:0">Add a child to see the steps.</p>';return}
-  if(TODAY<NEW)T.push(["By 1 Apr 2027","Set up each child's PayNow","Link the child's NRIC or birth certificate number to a bank account in the child's name, or a joint account with you, in your bank app. Do not link it to the CDA. Cash payouts start in April 2027."]);
+  if(TODAY<NEW)T.push(["By 1 Apr 2027","Set up each child's PayNow","Link the child's NRIC or birth certificate number to a bank account in the child's name, or a joint account with you, in your bank app. Do not link it to the CDA. Cash payouts start in April 2027. Steps for each bank are in step 5."]);
   else T.push(["Now","Check each child's PayNow","Cash payouts go to the bank account linked to the child's PayNow ID, not the CDA."]);
   var un=v.filter(function(r){return r.b>TODAY});if(un.length)T.push(["After birth","Register the birth and enrol","For "+nm(un)+": apply for the scheme with the birth registration on LifeSG. This opens the CDA and starts the payouts. Then link the child's PayNow ID."]);
   var ea=v.filter(function(r){return r.k._old});if(ea.length)T.push(["By 30 Sep 2027","Save into the CDA for the higher match","The old matching cap still applies until 30 Sep 2027 for "+nm(ea)+". After that, every child's cap drops to $5,000."]);
