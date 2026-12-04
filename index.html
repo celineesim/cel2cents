@@ -790,7 +790,7 @@ table.ch-t tr.tot td{font-weight:800;border-bottom:0}
 .ch-task{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
 .ch-task:last-child{border-bottom:0}
 .ch-task .d{font-size:13px;font-weight:700;color:#fff;background:var(--accent);border-radius:10px;padding:6px 10px;white-space:nowrap;height:max-content}
-.ch-task.ok .d{background:var(--brand)}.ch-task b{display:block}.ch-task span{color:var(--muted);font-size:15px}
+.ch-task.ok .d{background:var(--brand)}.ch-task b{display:block}.ch-task li b{display:inline;color:var(--ink)}.ch-task span{color:var(--muted);font-size:15px}
 .ch-accts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .ch-accts div{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:14.5px;color:var(--muted)}
 .ch-accts b{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:15px;margin-bottom:4px}.ch-accts i{width:12px;height:12px;border-radius:3px}
@@ -862,7 +862,7 @@ table.ch-t tr.tot td{font-weight:800;border-bottom:0}
       <li><div>Enrol the child on LifeSG<small>Apply together with the birth registration. Children already in the Baby Bonus Scheme move to the new package automatically.</small></div></li>
       <li><div>Open the CDA at POSB, OCBC or UOB<small>The bank opens a Child Savings Account (CSA) at the same time. Pick the bank by CDA interest rate (below).</small></div></li>
       <li><div>The First Step Grant arrives within 2 weeks<small>No deposit needed.</small></div></li>
-      <li><div>Link the child's PayNow to the CSA or another account in the child's name<small>OCBC tags it to the CSA for you. Never link PayNow to the CDA. Do this before 1 Apr 2027.</small></div></li>
+      <li><div>Set up the child's PayNow, so the cash can reach the child<small>The government pays cash (Baby Gift, Child Credits) by PayNow to the child's birth certificate number. In your bank app, link that number to the child's savings account (the CSA). Do not link it to the CDA. If you bank with OCBC, this is done for you. Do it before 1 Apr 2027. Steps for each bank are below.</small></div></li>
       <li><div>Save into the CDA to get the matching<small>Up to the old cap until 30 Sep 2027, then $5,000. The CDA stays open until the end of the year the child turns 16, then any balance moves to the PSEA.</small></div></li>
     </ol>
     <h3 class="ch-h3" id="ch-paynow">How to set up the child's PayNow</h3>
@@ -2016,11 +2016,15 @@ function books(){
 function todo(){
   var v=R.filter(function(r){return r.items.length}),T=[],nm=function(a){return esc(a.map(function(r){return r.k.name||"your child"}).join(", "))};
   if(!v.length){$("#ch-todo").innerHTML='<p class="sub" style="margin:0">Add a child to see the steps.</p>';return}
-  if(TODAY<NEW)T.push(["By 1 Apr 2027","Set up each child's PayNow","Link the child's NRIC or birth certificate number to a bank account in the child's name, or a joint account with you, in your bank app. Do not link it to the CDA. Cash payouts start in April 2027. Steps for each bank are in step 5."]);
+  if(TODAY<NEW)T.push(["By 1 Apr 2027","Set up each child's PayNow","The cash payouts start in April 2027 and go only to the child's PayNow. In your bank app, link the child's birth certificate number to the child's savings account (the CSA), not the CDA. OCBC does this for you. Steps for each bank are in step 5."]);
   else T.push(["Now","Check each child's PayNow","Cash payouts go to the bank account linked to the child's PayNow ID, not the CDA."]);
   var un=v.filter(function(r){return r.b>TODAY});if(un.length)T.push(["After birth","Register the birth and enrol","For "+nm(un)+": apply for the scheme with the birth registration on LifeSG. This opens the CDA and starts the payouts. Then link the child's PayNow ID."]);
-  var ea=v.filter(function(r){return r.k._old});if(ea.length)T.push(["By 30 Sep 2027","Save into the CDA for the higher match","The old matching cap still applies until 30 Sep 2027 for "+nm(ea)+". After that, every child's cap drops to $5,000."]);
-  var sh=v.filter(function(r){return r.k._cap&&(+r.k.save||0)<r.k._cap});if(sh.length)T.push(["Before age 16","Save enough to get the full match","For "+nm(sh)+", the planned savings are below the matching cap, so some free money is left unclaimed. The CDA stays open until the end of the year the child turns 16."]);
+  var sh=v.filter(function(r){return r.k._cap&&(+r.k.save||0)<r.k._cap});
+  if(sh.length){var mo=function(d){var a=TODAY>d?TODAY:d,st=a<TODAY?TODAY:a;return function(e){return Math.max(1,(e.getFullYear()-st.getFullYear())*12+e.getMonth()-st.getMonth())}};
+    var anyOld=sh.some(function(r){return r.k._old}),lines=sh.map(function(r,i){var k=r.k,sv=+k.save||0,nmk=esc(k.name||"Child "+(R.indexOf(r)+1)),start=r.b>TODAY?r.b:TODAY,m=mo(start),cl=D(r.by+16,12,31);
+      if(k._old){var g=k._old-sv,mm=m(CAPDL),line='<b>'+nmk+'</b>: you plan to save '+fmt(sv)+'. Save <b>'+fmt(g)+' more by 30 Sep 2027</b> (about '+fmt(g/mm)+' a month) and the government adds another '+fmt(g)+'. That brings the matching to the full '+fmt(k._old)+'. After 30 Sep 2027 the cap drops to $5,000'+(sv<5000?', so if you miss the date, still save at least '+fmt(5000-sv)+' more before the CDA closes on 31 Dec '+(r.by+16)+'.':', and anything you saved above $5,000 after that date gets no match.');return line}
+      var g2=k._cap-sv,mm2=m(cl);return '<b>'+nmk+'</b>: you plan to save '+fmt(sv)+'. Save <b>'+fmt(g2)+' more</b> before the CDA closes on 31 Dec '+(r.by+16)+' (about '+fmt(g2/mm2)+' a month, or in lump sums) and the government adds another '+fmt(g2)+'.'});
+    T.push([anyOld?"By 30 Sep 2027":"Before age 16","Save more into the CDA: free money is still unclaimed",'<ul style="margin:6px 0;padding-left:18px">'+lines.map(function(l){return '<li style="margin:4px 0">'+l+'</li>'}).join("")+'</ul>Why it is worth it: every $1 you put in, the government adds $1. The money stays your child\'s. It pays for preschool fees and clinic or hospital bills, and whatever is left moves to the child\'s PSEA for school fees later.'])}
   T.push(["1 Mar to 18 Apr","Claim the child tax reliefs","In the first tax filing after the birth, the mother adds Working Mother's Child Relief, and the parents add the Qualifying Child Relief and Parenthood Tax Rebate. They are not automatic the first time. See step 6."]);
   var pr=v.filter(function(r){return r.b<=TODAY&&r.b<NEW});if(pr.length)T.push(["Check","Confirm benefits on LifeSG","Children already in the Baby Bonus Scheme move to the new package automatically. Check the amounts in the LifeSG app."]);
   $("#ch-todo").innerHTML=T.map(function(t){return '<div class="ch-task'+(t[0]==="Check"?" ok":"")+'"><div class="d">'+t[0]+'</div><div><b>'+t[1]+'</b><span>'+t[2]+'</span></div></div>'}).join("");
