@@ -1471,8 +1471,10 @@ function makePDF(title,who,sub){
     ink([200,218,210]);font("normal",9);doc.text(title,M+34,cy+10);doc.text(dateTxt,W-M,cy+4,{align:"right"});
     if(first){fill(AC);doc.rect(0,hh,W,3,"F");
       ink([241,190,160]);font("bold",8);doc.text("PREPARED FOR",M,80);
-      ink(WHITE);font("bold",23);doc.text(clean(who)||"Client",M,104);
-      if(sub){ink([200,218,210]);font("normal",10);doc.text(clean(sub),W-M,104,{align:"right"})}
+      var subW=0;if(sub){font("normal",10);[].concat(sub).forEach(function(t){subW=Math.max(subW,doc.getTextWidth(clean(t)))})}
+      var nmTxt=clean(who)||"Client",fs=23;font("bold",fs);while(fs>13&&doc.getTextWidth(nmTxt)>CW-subW-20){fs--;font("bold",fs)}
+      ink(WHITE);doc.text(nmTxt,M,104);
+      if(sub){var SL=[].concat(sub).map(clean);ink([200,218,210]);font("normal",10);SL.forEach(function(t,i){doc.text(t,W-M,104-(SL.length-1-i)*14,{align:"right"})})}
       y=152}else y=72}
   head(true);
   // tick / cross / bang icons
@@ -1620,7 +1622,10 @@ function goalTarget(g){var c=CAT(g.cat);if(c.retire)return fmt(g.mo)+" a month";
 function goalTargetK(g){var c=CAT(g.cat);if(c.retire)return fmt(g.mo)+"/mo";return fmtK(g.c)}
 function buildGoalsPDF(){
   var R=compute(),who=couple()?nm1()+" & "+nm2():(I.name.value.trim()||"Client"),pay=Math.max(R.pay,1),spare=Math.max(0,R.avail-R.saveA-R.invA);
-  var P=makePDF(couple()?"Goals Plan for two":"Goals Plan",who,couple()?"Planning together":"Age "+age());
+  var dobTxt=function(v,a,nm){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||""),pre=nm?nm+": ":"";
+      if(!m)return pre+"Date of birth not given";
+      return pre+"Born "+(+m[3])+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m[2]-1]+" "+m[1]+" · Age "+a};
+  var P=makePDF(couple()?"Goals Plan for two":"Goals Plan",who,couple()?[dobTxt(I.dob.value,age(),nm1()),dobTxt(P2.dob.value,age2(),nm2())]:dobTxt(I.dob.value,age()));
   var last=R.rows.reduce(function(a,r){return Math.max(a,YEAR+r.g.yrs)},YEAR);
   P.hero("Put aside each month",fmt(R.need),R.rows.length?"to reach every goal, from now until "+last:"to build your emergency fund",statusOf("#status .status"));
   var NI=noInsurance();
