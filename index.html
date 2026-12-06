@@ -790,7 +790,10 @@ table.ch-t tr.tot td{font-weight:800;border-bottom:0}
 .ch-task{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
 .ch-task:last-child{border-bottom:0}
 .ch-task .d{font-size:13px;font-weight:700;color:#fff;background:var(--accent);border-radius:10px;padding:6px 10px;white-space:nowrap;height:max-content}
-.ch-task.ok .d{background:var(--brand)}.ch-task b{display:block}.ch-task li b{display:inline;color:var(--ink)}.ch-task span{color:var(--muted);font-size:15px}
+.ch-task.ok .d{background:var(--brand)}
+.ch-pi{display:flex;gap:8px;margin:3px 0}.ch-pi i{width:10px;height:10px;border-radius:3px;margin-top:6px;flex:none}.ch-pi b{font-weight:700}.ch-pi small{display:block}
+table.ch-pb td.ch-age{white-space:nowrap}table.ch-pb td.ch-age small,table.ch-pb td.n small{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
+@media(max-width:600px){table.ch-pb td:nth-child(3)::before{content:"Amount: ";color:var(--muted)}table.ch-pb td:nth-child(4)::before{content:"Running total: ";color:var(--muted)}table.ch-pb td.n small{display:inline;margin-left:4px}}.ch-task b{display:block}.ch-task li b,.ch-task span b{display:inline;color:var(--ink)}.ch-task span{color:var(--muted);font-size:15px}
 .ch-accts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .ch-accts div{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:14.5px;color:var(--muted)}
 .ch-accts b{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:15px;margin-bottom:4px}.ch-accts i{width:12px;height:12px;border-radius:3px}
@@ -824,7 +827,7 @@ table.ch-t tr.tot td{font-weight:800;border-bottom:0}
 
   <div class="card">
     <div class="step"><b>3</b><h2>Each child's passbook</h2></div>
-    <p class="sub">Every payout, the account it goes into and when.</p>
+    <p class="sub">What comes in at each age, where it goes, and the running total. Ages are the age the child turns that year.</p>
     <div id="ch-books"></div>
   </div>
 
@@ -862,11 +865,11 @@ table.ch-t tr.tot td{font-weight:800;border-bottom:0}
       <li><div>Enrol the child on LifeSG<small>Apply together with the birth registration. Children already in the Baby Bonus Scheme move to the new package automatically.</small></div></li>
       <li><div>Open the CDA at POSB, OCBC or UOB<small>The bank opens a Child Savings Account (CSA) at the same time. Pick the bank by CDA interest rate (below).</small></div></li>
       <li><div>The First Step Grant arrives within 2 weeks<small>No deposit needed.</small></div></li>
-      <li><div>Set up the child's PayNow, so the cash can reach the child<small>The government pays cash (Baby Gift, Child Credits) by PayNow to the child's birth certificate number. In your bank app, link that number to the child's savings account (the CSA). Do not link it to the CDA. If you bank with OCBC, this is done for you. Do it before 1 Apr 2027. Steps for each bank are below.</small></div></li>
+      <li><div>Set up the child's PayNow, so the cash can reach the child<small>The government pays cash (Baby Gift, Child Credits) by PayNow to the child's birth certificate number. In your bank app, link that number to the child's savings account (the CSA). Do not link it to the CDA. If you bank with OCBC, this is done for you. For a child already born, do it by 1 Apr 2027, when the payouts start. For a baby born later, do it as soon as the CSA is open. Steps for each bank are below.</small></div></li>
       <li><div>Save into the CDA to get the matching<small>Up to the old cap until 30 Sep 2027, then $5,000. The CDA stays open until the end of the year the child turns 16, then any balance moves to the PSEA.</small></div></li>
     </ol>
     <h3 class="ch-h3" id="ch-paynow">How to set up the child's PayNow</h3>
-    <p class="sub" style="margin:0 0 10px">You need the child's birth certificate number (from the digital birth certificate on ICA's website) and a bank account in the child's name or a joint account with the child, such as the CSA. Never use the CDA. Payouts can't go to a parent's PayNow instead. Do it before 1 Apr 2027.</p>
+    <p class="sub" style="margin:0 0 10px">You need the child's birth certificate number (from the digital birth certificate on ICA's website) and a bank account in the child's name or a joint account with the child, such as the CSA. Never use the CDA. Payouts can't go to a parent's PayNow instead. Do it by 1 Apr 2027, or right after the CSA opens for a baby born later.</p>
     <details class="more ch-pn" open><summary>POSB / DBS</summary><ol>
       <li>The account must be a joint-alternate or trust account with the child (for example, the CSA or POSBKids), and the child must be under 16.</li>
       <li>In the digibank app or website, open <b>digibot</b> and search "PayNow for child". Or use the <a href="https://www.dbs.com.sg/personal/support/bank-ssb-paynow-register-child-profile.html">DBS guide link</a>.</li>
@@ -2004,21 +2007,29 @@ function render(){
 function books(){
   $("#ch-books").innerHTML=R.map(function(r,i){var nm=esc(r.k.name||"Child "+(i+1));
     if(!r.items.length)return '<div class="ch-book"><div class="bh"><h4>'+nm+'</h4></div><p class="sub" style="margin:0">'+esc(r.err||"")+'</p></div>';
-    var t=0,rows=[],cc=[],ed=[];r.items.forEach(function(x){t+=x.amt;if(x.cc)cc.push(x);else if(x.ed)ed.push(x);else rows.push(x)});
-    if(cc.length)rows.push({lbl:"Child Credits",acct:"cash",amt:cc.length*2000,when:"$2,000 a year, "+cc.length+" year"+(cc.length>1?"s":"")+" ("+cc[0].cc+" to "+cc[cc.length-1].cc+")",note:cc[0].cc===2026?"2026 credits paid by 30 Apr 2027; later ones on each birthday":"Paid on each birthday",paid:cc.every(function(x){return x.paid}),date:cc[0].date});
-    if(ed.length)rows.push({lbl:"Edusave (about)",acct:"edu",amt:ed.length*250,when:"Primary and secondary school, "+(r.by+7)+" to "+(r.by+16),paid:false,date:ed[0].date});
-    rows.sort(function(a,b){return a.date-b.date});
-    return '<div class="ch-book"><div class="bh"><div><h4>'+nm+'</h4><span>'+(r.b>TODAY?"Due ":"Born ")+ds(r.b)+' · '+ord(r.o)+' child</span></div><b>'+fmt(t)+'</b></div>'+
-      '<div style="overflow-x:auto"><table class="ch-t"><thead><tr><th>Payout</th><th>Goes to</th><th>When</th><th class="n">Amount</th><th>Status</th></tr></thead><tbody>'+
-      rows.map(function(x){var s=x.part?"Part paid":x.paid?"Paid":"To come";return '<tr><td><b>'+esc(x.lbl)+'</b>'+(x.note?'<small>'+esc(x.note)+'</small>':"")+'</td><td><span class="ch-ac"><i style="background:var('+ACC[x.acct][1]+')"></i>'+ACC[x.acct][0]+'</span></td><td>'+esc(x.when)+'</td><td class="n">'+fmt(x.amt)+'</td><td><span class="ch-st'+(s==="Paid"?" done":"")+'">'+s+'</span></td></tr>'}).join("")+
-      '<tr class="tot"><td>Total</td><td></td><td></td><td class="n">'+fmt(t)+'</td><td></td></tr></tbody></table></div></div>'}).join("");
+    // one row per age, each with its payouts
+    var byAge={},tot=0;r.items.forEach(function(x){var a=Math.max(0,x.yr-r.by);(byAge[a]=byAge[a]||[]).push(x);tot+=x.amt});
+    var ages=Object.keys(byAge).map(Number).sort(function(a,b){return a-b}),rows=[];
+    ages.forEach(function(a){var its=byAge[a],m={};its.forEach(function(x){var key=x.cc?"Child Credits":x.ed?"Edusave (about)":x.lbl;if(!m[key])m[key]={lbl:key,acct:x.acct,amt:0,paid:true,part:false,note:x.cc||x.ed?"":(x.note||""),when:x.cc||x.ed?"":(x.when||"")};m[key].amt+=x.amt;m[key].paid=m[key].paid&&x.paid;m[key].part=m[key].part||!!x.part});
+      var list=Object.keys(m).map(function(k){return m[k]}),sig=list.map(function(x){return x.lbl+x.amt}).join("|"),sum=list.reduce(function(s,x){return s+x.amt},0),
+        st=list.every(function(x){return x.paid&&!x.part})?"Paid":list.some(function(x){return x.paid||x.part})?"Part paid":"To come";
+      var last=rows[rows.length-1];
+      if(last&&last.sig===sig&&last.a1===a-1&&last.st===st&&list.every(function(x){return x.lbl==="Child Credits"||x.lbl==="Edusave (about)"})){last.a1=a;last.n++;last.sum+=sum}
+      else rows.push({a0:a,a1:a,n:1,list:list,sig:sig,each:sum,sum:sum,st:st})});
+    var run=0,html=rows.map(function(g){run+=g.sum;
+      var ageTxt=g.a0===0?"Birth":g.a0===g.a1?"Age "+g.a0:"Age "+g.a0+" to "+g.a1,yrTxt=g.a0===g.a1?String(r.by+g.a0):(r.by+g.a0)+" to "+(r.by+g.a1);
+      var items=g.list.map(function(x){return '<div class="ch-pi"><i style="background:var('+ACC[x.acct][1]+')"></i><span><b>'+esc(x.lbl)+'</b> '+fmt(x.amt)+(g.n>1?" a year":"")+'<small>'+ACC[x.acct][0]+(x.when?" · "+esc(x.when):"")+(x.note?" · "+esc(x.note):"")+'</small></span></div>'}).join("");
+      return '<tr><td class="ch-age"><b>'+ageTxt+'</b><small>'+yrTxt+'</small></td><td>'+items+'</td><td class="n"><b>'+fmt(g.sum)+'</b>'+(g.n>1?'<small>over '+g.n+' years</small>':'')+'</td><td class="n">'+fmt(run)+'</td><td><span class="ch-st'+(g.st==="Paid"?" done":"")+'">'+g.st+'</span></td></tr>'}).join("");
+    return '<div class="ch-book"><div class="bh"><div><h4>'+nm+'</h4><span>'+(r.b>TODAY?"Due ":"Born ")+ds(r.b)+' · '+ord(r.o)+' child</span></div><b>'+fmt(tot)+'</b></div>'+
+      '<div style="overflow-x:auto"><table class="ch-t ch-pb"><thead><tr><th>Age</th><th>What comes in</th><th class="n">Amount</th><th class="n">Running total</th><th>Status</th></tr></thead><tbody>'+html+'</tbody></table></div></div>'}).join("");
 }
 function todo(){
   var v=R.filter(function(r){return r.items.length}),T=[],nm=function(a){return esc(a.map(function(r){return r.k.name||"your child"}).join(", "))};
   if(!v.length){$("#ch-todo").innerHTML='<p class="sub" style="margin:0">Add a child to see the steps.</p>';return}
-  if(TODAY<NEW)T.push(["By 1 Apr 2027","Set up each child's PayNow","The cash payouts start in April 2027 and go only to the child's PayNow. In your bank app, link the child's birth certificate number to the child's savings account (the CSA), not the CDA. OCBC does this for you. Steps for each bank are in step 5."]);
-  else T.push(["Now","Check each child's PayNow","Cash payouts go to the bank account linked to the child's PayNow ID, not the CDA."]);
-  var un=v.filter(function(r){return r.b>TODAY});if(un.length)T.push(["After birth","Register the birth and enrol","For "+nm(un)+": apply for the scheme with the birth registration on LifeSG. This opens the CDA and starts the payouts. Then link the child's PayNow ID."]);
+  var pre=v.filter(function(r){return r.b<NEW&&r.b<=TODAY}),post=v.filter(function(r){return r.b>TODAY});
+  if(pre.length&&TODAY<NEW)T.push(["By 1 Apr 2027","Set up the PayNow for "+nm(pre),"The new package pays all its cash by PayNow, starting in April 2027, so the PayNow must be ready by then. In your bank app, link the child's birth certificate number to the child's savings account (the CSA), not the CDA. OCBC does this for you. Steps for each bank are in step 5."]);
+  else if(pre.length)T.push(["Now","Check the PayNow for "+nm(pre),"Cash payouts go to the bank account linked to the child's PayNow ID (birth certificate number), not the CDA."]);
+  if(post.length)T.push(["After birth","Register, open the accounts, then set up PayNow","For "+nm(post)+", in this order: <b>1.</b> Within 42 days, register the birth on LifeSG and enrol in the same form. <b>2.</b> Open the CDA at the bank you chose; the CSA opens with it. <b>3.</b> Link the child's birth certificate number to the CSA by PayNow straight away, because the first cash payout comes soon after birth. Steps for each bank are in step 5."]);
   var sh=v.filter(function(r){return r.k._cap&&(+r.k.save||0)<r.k._cap});
   if(sh.length){var mo=function(d){var a=TODAY>d?TODAY:d,st=a<TODAY?TODAY:a;return function(e){return Math.max(1,(e.getFullYear()-st.getFullYear())*12+e.getMonth()-st.getMonth())}};
     var anyOld=sh.some(function(r){return r.k._old}),lines=sh.map(function(r,i){var k=r.k,sv=+k.save||0,nmk=esc(k.name||"Child "+(R.indexOf(r)+1)),start=r.b>TODAY?r.b:TODAY,m=mo(start),cl=D(r.by+16,12,31);
