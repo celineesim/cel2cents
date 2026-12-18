@@ -693,7 +693,7 @@ footer p{max-width:620px;margin:8px auto}
   </div>
 
   <div class="card">
-    <div class="step"><b>+</b><h2>Go deeper</h2></div>
+    <div class="step"><b>4</b><h2>Go deeper</h2></div>
     <p class="sub">Optional. Open whatever matters to you.</p>
     <div class="acc"><button><span class="em">📈</span><span><b>Year by year, and my paycheck buckets</b><small>See your savings over time and how to split them</small></span><span class="pm">+</span></button><div class="body">
       <div class="r-out" id="r-out"></div>
@@ -948,7 +948,7 @@ table.ch-pb td.ch-age{white-space:nowrap}table.ch-pb td.ch-age small,table.ch-pb
   </div>
 
   <div class="card">
-    <div class="step"><b>+</b><h2>Where the money goes</h2></div>
+    <div class="step"><b>7</b><h2>Where the money goes</h2></div>
     <p class="sub">Not all of it is cash. Each account has its own spending rules.</p>
     <div class="ch-accts">
       <div><b><i style="background:var(--a-cash)"></i>Cash, via PayNow</b>Baby Gift and Child Credits. Paid to the bank account linked to the child's PayNow ID (NRIC or birth certificate number).</div>
@@ -1047,7 +1047,7 @@ table.cl-t tr.me td{background:var(--accent-soft)}
   </div>
 
   <div class="card">
-    <div class="step"><b>+</b><h2>Which plan suits you?</h2></div>
+    <div class="step"><b>4</b><h2>Which plan suits you?</h2></div>
     <div class="ch-accts">
       <div><b><i style="background:var(--p-std)"></i>Standard (default)</b>The same amount every month for life. The highest starting payout. Prices rise, so it buys a little less each year.</div>
       <div><b><i style="background:var(--p-esc)"></i>Escalating</b>Starts about 20% lower than Standard, then goes up 2% every year for life. Helps keep up with rising prices. Overtakes Standard after about 11 years.</div>
@@ -2287,8 +2287,8 @@ function render(){
   $("#cl-sums-sub").textContent=(y55<2016?"Retirement sums started in 2016, so these are the 2016 sums.":"For people turning 55 in "+y55+(sm.est?" (estimated)":"")+".")+" Payouts from age "+start+".";
   var rows=[["BRS","Basic Retirement Sum",sm.b,"brs"],["FRS","Full Retirement Sum",sm.f,"frs"],["ERS","Enhanced Retirement Sum",sm.e,"ers"]];
   $("#cl-sums").innerHTML='<thead><tr><th>Sum</th><th>At 55</th><th>Standard</th><th>Escalating</th><th>Basic</th></tr></thead><tbody>'+
-    rows.map(function(r){var p=payout(ra65(r[2],55),start);return '<tr'+(S.pick===r[3]?' class="me"':'')+'><td><b>'+r[0]+'</b><small>'+r[1]+'</small></td><td>'+fmt(r[2])+'</td><td>'+fmt(r10(p))+'</td><td>'+fmt(r10(p*ESC))+'</td><td>~'+fmt(r10(p*BAS))+'</td></tr>'}).join("")+'</tbody>';
-  $("#cl-sums-note").textContent=(sm.est?"Sums after 2027 aren't announced yet; these grow 3.5% a year as an estimate. ":"")+"FRS is twice the BRS, and ERS is twice the FRS. Payouts are monthly, in the dollars of the year they're paid.";
+    rows.map(function(r){var late=over&&r[3]==="ers"&&y55<2025,p=payout(ra65(r[2],late?age:55),start);return '<tr'+(S.pick===r[3]?' class="me"':'')+'><td><b>'+r[0]+'</b><small>'+r[1]+(late?' (top-up today)':'')+'</small></td><td>'+fmt(r[2])+'</td><td>'+fmt(r10(p))+'</td><td>'+fmt(r10(p*ESC))+'</td><td>~'+fmt(r10(p*BAS))+'</td></tr>'}).join("")+'</tbody>';
+  $("#cl-sums-note").textContent=(sm.est?"Sums after 2027 aren't announced yet; these grow 3.5% a year as an estimate. ":"")+(over&&y55<2025?"You turned 55 before the ERS was raised in 2025, so ERS here means topping up to today's "+fmt(sm.e)+" now. It has less time to grow than money set aside at 55, so it pays less than CPF's headline figure. ":"")+"FRS is twice the BRS, and ERS is twice the FRS. Payouts are monthly, in the dollars of the year they're paid.";
   draw();
 }
 var svg=$("#cl-chart");
