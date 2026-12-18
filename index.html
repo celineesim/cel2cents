@@ -862,6 +862,9 @@ table.ch-pb td.ch-age{white-space:nowrap}table.ch-pb td.ch-age small,table.ch-pb
   .ch-tiles b{display:block;font-family:"Fraunces",serif;font-size:26px;color:var(--brand);line-height:1.1}
   .ch-tiles span{font-size:13.5px;color:var(--muted)}
   .ch-warn{background:var(--warn-soft);border-left:4px solid var(--warn);border-radius:10px;padding:10px 14px;font-size:14.5px;margin-top:10px}
+  .tx-tick{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:6px;cursor:pointer;background:var(--card)}
+  .tx-tick input{width:18px;height:18px;margin-top:2px;accent-color:var(--brand);flex:none}.tx-tick small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+  .tx-fam{margin:10px 0 0;padding-left:18px;font-size:14px}.tx-fam li{margin:3px 0}
   .ch-claim{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:10px;padding:12px 16px;font-size:15px;margin-top:14px}
   .ch-claim ol{margin:6px 0 0;padding-left:20px}.ch-claim li{margin:4px 0}
   .ch-pn{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:8px}.ch-pn summary{color:var(--ink);font-size:15px}.ch-pn ol{margin:8px 0 2px;padding-left:20px;font-size:14.5px}.ch-pn li{margin:5px 0}.ch-pn code{background:var(--soft);border-radius:6px;padding:1px 6px;font-size:13px;overflow-wrap:anywhere}
@@ -920,13 +923,22 @@ table.ch-pb td.ch-age{white-space:nowrap}table.ch-pb td.ch-age small,table.ch-pb
 
   <div class="card ch-tax">
     <div class="step"><b>6</b><h2>Tax savings for parents</h2></div>
-    <p class="sub">Three child tax breaks, on top of the payouts. Enter each parent's taxable income to see the tax saved in a year.</p>
+    <p class="sub">Child tax breaks plus two family reliefs, on top of the payouts. Enter each parent's income to see the tax saved in a year.</p>
     <div class="grid g3">
       <label class="f">Mother's earned income <small>a year</small><div class="inp"><span>$</span><input id="tx-me" inputmode="numeric" placeholder="e.g. 72000"></div></label>
       <label class="f">Mother's taxable income <small>before child reliefs</small><div class="inp"><span>$</span><input id="tx-mt" inputmode="numeric" placeholder="e.g. 56000"></div></label>
       <label class="f">Father's taxable income <small>before child reliefs</small><div class="inp"><span>$</span><input id="tx-ft" inputmode="numeric" placeholder="e.g. 60000"></div></label>
     </div>
     <p class="foot" style="margin-top:6px">Taxable income: income after CPF and other reliefs. For an employee, roughly 80% of salary. The last Notice of Assessment shows it.</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:12px">
+      <label class="f">Mother's other reliefs <small>optional</small><div class="inp"><span>$</span><input id="tx-mo" inputmode="numeric" placeholder="e.g. 15000"></div></label>
+      <label class="f">Father's other reliefs <small>optional</small><div class="inp"><span>$</span><input id="tx-fo" inputmode="numeric" placeholder="e.g. 20000"></div></label>
+    </div>
+    <p class="foot" style="margin-top:6px">All reliefs already claimed, not counting the child ones: earned income, CPF, Parent Relief, life insurance, CPF or SRS top-ups. Used to check the $80,000 cap.</p>
+    <div class="f" style="margin-top:14px">Family reliefs</div>
+    <label class="tx-tick"><input type="checkbox" id="tx-gcr"><span><b>A grandparent looks after a child aged 12 or under</b><small>Grandparent Caregiver Relief, $3,000 for the mother. The grandparent lives in Singapore and earned $8,000 or less last year.</small></span></label>
+    <div class="f" style="margin-top:10px">Spouse Relief, $2,000 <small>one parent earned $8,000 or less last year, e.g. unpaid leave or a career break</small></div>
+    <div class="ch-seg" id="tx-sp"><button data-v="no" class="on">Not needed</button><button data-v="f">Father claims</button><button data-v="m">Mother claims</button></div>
     <div class="f" style="margin-top:12px">Qualifying Child Relief claimed by</div>
     <div class="ch-seg" id="tx-q"><button data-v="auto" class="on">Best split</button><button data-v="f">Father</button><button data-v="m">Mother</button><button data-v="h">50 / 50</button></div>
     <div id="ch-taxout"></div>
@@ -935,14 +947,18 @@ table.ch-pb td.ch-age{white-space:nowrap}table.ch-pb td.ch-age small,table.ch-pb
         <li>When filing tax (1 Mar to 18 Apr), log in to myTax Portal and go to "File Income Tax Return".</li>
         <li>Under "4. Deductions, Tax Reliefs and Rebates", select "Add New" then "Child".</li>
         <li>Mother: choose "Yes" for Working Mother's Child Relief. Each parent enters their share of the Qualifying Child Relief, and the agreed share of the Parenthood Tax Rebate.</li>
+        <li>Grandparent Caregiver Relief: the mother selects "Add New" then "Grandparent Caregiver". Spouse Relief: the parent who supported the other selects "Add New" then "Spouse".</li>
         <li>From the next year, the reliefs are pre-filled. Change them only if the split changes.</li>
+        <li>Missed a past year? Ask IRAS to amend it on myTax Portal. You can go back up to 4 years after that Year of Assessment.</li>
       </ol></div>
     <details class="more ch-notes"><summary>The rules</summary><ul>
       <li><b>Qualifying Child Relief (QCR):</b> $4,000 a year for each child under 16, or older and studying full time, with income of $8,000 or less. Either parent can claim it, or they can split it.</li>
       <li><b>Working Mother's Child Relief (WMCR):</b> for working mothers only. Children who became Singapore Citizens from 1 Jan 2024: $8,000 (1st), $10,000 (2nd), $12,000 (3rd and later). Earlier children: 15%, 20% and 25% of her earned income, capped at 100% of earned income in total.</li>
       <li><b>Caps:</b> QCR plus WMCR is capped at $50,000 per child, and the WMCR is cut first. All of one person's reliefs together are capped at $80,000 a year.</li>
       <li><b>Parenthood Tax Rebate (PTR):</b> a one-off credit against tax: $5,000 (1st), $10,000 (2nd), $20,000 (each later child). Parents share it as they agree. Any amount not used carries forward to later years.</li>
-      <li><b>Also:</b> Grandparent Caregiver Relief of $3,000 for a working mother whose child is looked after by a grandparent living in Singapore who earns $8,000 a year or less.</li>
+      <li><b>Grandparent Caregiver Relief (GCR):</b> $3,000 for a working mother (married, divorced or widowed) whose Singapore Citizen child aged 12 or under is looked after by her or her husband's parent or grandparent living in Singapore. Since YA 2024 the grandparent may work, if they earned $8,000 or less. Only one person can claim GCR on each grandparent. Fathers and single mothers can't claim it.</li>
+      <li><b>Spouse Relief:</b> $2,000 ($5,500 if the spouse has a disability) when the spouse lived with or was supported by you and earned $8,000 or less last year. Either parent can claim it.</li>
+      <li><b>Share the other reliefs too:</b> Parent Relief ($9,000 if the parent lives with you, $5,500 if not) can go to whichever parent has more room under the $80,000 cap. The Parenthood Tax Rebate is outside the cap.</li>
       <li>The estimate uses the resident tax rates from YA 2024 and the children already born. It ignores the one-off personal tax rebates. Source: <a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-savings-for-married-couples-and-families">IRAS: tax savings for married couples and families</a>.</li>
     </ul></details>
   </div>
@@ -2144,6 +2160,7 @@ function todo(){
       var g2=k._cap-sv,mm2=m(cl);return '<b>'+nmk+'</b>: you plan to save '+fmt(sv)+'. Save <b>'+fmt(g2)+' more</b> before the CDA closes on 31 Dec '+(r.by+16)+' (about '+fmt(g2/mm2)+' a month, or in lump sums) and the government adds another '+fmt(g2)+'.'});
     T.push([anyOld?"By 30 Sep 2027":"Before age 16","Save more into the CDA: free money is still unclaimed",'<ul style="margin:6px 0;padding-left:18px">'+lines.map(function(l){return '<li style="margin:4px 0">'+l+'</li>'}).join("")+'</ul>Why it is worth it: every $1 you put in, the government adds $1. The money stays your child\'s. It pays for preschool fees and clinic or hospital bills, and whatever is left moves to the child\'s PSEA for school fees later.'])}
   T.push(["1 Mar to 18 Apr","Claim the child tax reliefs","In the first tax filing after the birth, the mother adds Working Mother's Child Relief, and the parents add the Qualifying Child Relief and Parenthood Tax Rebate. They are not automatic the first time. See step 6."]);
+  var past=v.filter(function(r){return r.by<TY});if(past.length)T.push(["Within 4 years","Claim any reliefs you missed","If you didn't claim the child reliefs or Parenthood Tax Rebate for "+nm(past)+" in an earlier year, ask IRAS to amend that year's tax on myTax Portal. You can go back up to 4 years after that Year of Assessment."]);
   var pr=v.filter(function(r){return r.b<=TODAY&&r.b<NEW});if(pr.length)T.push(["Check","Confirm benefits on LifeSG","Children already in the Baby Bonus Scheme move to the new package automatically. Check the amounts in the LifeSG app."]);
   $("#ch-todo").innerHTML=T.map(function(t){return '<div class="ch-task'+(t[0]==="Check"?" ok":"")+'"><div class="d">'+t[0]+'</div><div><b>'+t[1]+'</b><span>'+t[2]+'</span></div></div>'}).join("");
 }
@@ -2178,36 +2195,52 @@ function accts(){
 /* ---------- parents' tax reliefs ---------- */
 var BR=[[20000,0],[10000,.02],[10000,.035],[40000,.07],[40000,.115],[40000,.15],[40000,.18],[40000,.19],[40000,.195],[40000,.2],[180000,.22],[500000,.23],[1e15,.24]];
 function taxOf(ci){var t=0,r=Math.max(0,ci);for(var i=0;i<BR.length&&r>0;i++){var s=Math.min(r,BR[i][0]);t+=s*BR[i][1];r-=s}return t}
-var TX={me:"",mt:"",ft:"",q:"auto"};try{var tx0=JSON.parse(localStorage.getItem("cc_kidtax"));if(tx0)TX=Object.assign(TX,tx0)}catch(e){}
-["me","mt","ft"].forEach(function(k){var el=$("#tx-"+k);el.value=TX[k]||"";el.addEventListener("input",function(){TX[k]=String(el.value).replace(/[^0-9]/g,"");try{localStorage.setItem("cc_kidtax",JSON.stringify(TX))}catch(e){}tax()})});
+var TX={me:"",mt:"",ft:"",mo:"",fo:"",q:"auto",gcr:false,sp:"no"};try{var tx0=JSON.parse(localStorage.getItem("cc_kidtax"));if(tx0)TX=Object.assign(TX,tx0)}catch(e){}
+var txSave=function(){try{localStorage.setItem("cc_kidtax",JSON.stringify(TX))}catch(e){}};
+$("#tx-gcr").checked=!!TX.gcr;$("#tx-gcr").addEventListener("change",function(e){TX.gcr=e.target.checked;txSave();tax()});
+document.querySelectorAll("#tx-sp button").forEach(function(b){b.classList.toggle("on",b.dataset.v===TX.sp);b.addEventListener("click",function(){TX.sp=b.dataset.v;document.querySelectorAll("#tx-sp button").forEach(function(x){x.classList.toggle("on",x===b)});txSave();tax()})});
+["me","mt","ft","mo","fo"].forEach(function(k){var el=$("#tx-"+k);el.value=TX[k]||"";el.addEventListener("input",function(){TX[k]=String(el.value).replace(/[^0-9]/g,"");try{localStorage.setItem("cc_kidtax",JSON.stringify(TX))}catch(e){}tax()})});
 document.querySelectorAll("#tx-q button").forEach(function(b){b.classList.toggle("on",b.dataset.v===TX.q);b.addEventListener("click",function(){TX.q=b.dataset.v;document.querySelectorAll("#tx-q button").forEach(function(x){x.classList.toggle("on",x===b)});try{localStorage.setItem("cc_kidtax",JSON.stringify(TX))}catch(e){}tax()})});
 function tax(){
   var out=$("#ch-taxout"),v=R.filter(function(r){return r.items.length});
   var born=v.filter(function(r){return r.b<=TODAY&&TY-r.by<16});
   if(!v.length){out.innerHTML='<p class="foot">Add a child above.</p>';return}
-  var me=+TX.me||0,mt=+TX.mt||0,ft=+TX.ft||0,ptrA=[5000,10000,20000,20000,20000];
+  var me=+TX.me||0,mt=+TX.mt||0,ft=+TX.ft||0,mo=+TX.mo||0,fo=+TX.fo||0,ptrA=[5000,10000,20000,20000,20000];
+  var roomM=Math.max(0,80000-mo),roomF=Math.max(0,80000-fo),
+      gKid=born.some(function(r){return TY-r.by<=12}),gcr=TX.gcr&&gKid&&me>0?3000:0,
+      spF=TX.sp==="f"&&!(me>8000)?2000:0,spM=TX.sp==="m"?2000:0;
   var kidsT=(born.length?born:v).map(function(r,i){var fixed=r.b>=D(2024,1,1),pc=[.15,.2,.25,.25,.25][r.o-1];
     return {r:r,nm:r.k.name||"Child "+(i+1),fixed:fixed,w:fixed?[8000,10000,12000,12000,12000][r.o-1]:pc*me,pc:fixed?0:pc,ptr:ptrA[r.o-1]}});
   // % based WMCR: total capped at 100% of earned income
   var pcT=0;kidsT.forEach(function(k){if(!k.fixed){var room=Math.max(0,1-pcT);if(k.pc>room)k.w=room*me;pcT+=k.pc}});
   if(me<=0)kidsT.forEach(function(k){k.w=0});
   function run(mode){var Mr=0,Fr=0,rows=kidsT.map(function(k){var qm=mode==="m"?4000:mode==="h"?2000:0,qf=4000-qm,w=Math.max(0,Math.min(k.w,50000-4000));Mr+=qm+w;Fr+=qf;return {k:k,qm:qm,qf:qf,w:w}});
-    var Mc=Math.min(Mr,80000),Fc=Math.min(Fr,80000),sm=taxOf(mt)-taxOf(mt-Mc),sf=taxOf(ft)-taxOf(ft-Fc);return {rows:rows,Mr:Mr,Fr:Fr,sm:sm,sf:sf,s:sm+sf,mode:mode}}
+    Mr+=gcr+spM;Fr+=spF;
+    var Mc=Math.min(Mr,roomM),Fc=Math.min(Fr,roomF),sm=taxOf(mt)-taxOf(mt-Mc),sf=taxOf(ft)-taxOf(ft-Fc);return {rows:rows,Mr:Mr,Fr:Fr,sm:sm,sf:sf,s:sm+sf,mode:mode}}
   var opts=["f","m","h"].map(run),best=opts.reduce(function(a,b){return b.s>a.s+0.5?b:a}),cur=TX.q==="auto"?best:opts.filter(function(o){return o.mode===TX.q})[0];
   var who={f:"the father",m:"the mother",h:"both, 50 / 50"},has=mt>0||ft>0;
   var tbl='<div style="overflow-x:auto;margin-top:14px"><table class="ch-t"><thead><tr><th>Child</th><th class="n">QCR, father</th><th class="n">QCR, mother</th><th class="n">WMCR, mother</th><th class="n">PTR, one-off</th></tr></thead><tbody>'+
     cur.rows.map(function(x){return '<tr><td><b>'+esc(x.k.nm)+'</b><small>'+(x.k.fixed?"Fixed WMCR (Singapore Citizen from 2024)":"WMCR "+Math.round(x.k.pc*100)+"% of mother's earned income")+(x.k.r.b>TODAY?" · from the year after birth":"")+'</small></td><td class="n">'+fmt(x.qf)+'</td><td class="n">'+fmt(x.qm)+'</td><td class="n">'+(me>0?fmt(x.w):'<small>needs earned income</small>')+'</td><td class="n">'+fmt(x.k.ptr)+'</td></tr>'}).join("")+
-    '<tr class="tot"><td>Total</td><td class="n">'+fmt(cur.Fr)+'</td><td class="n">'+fmt(cur.rows.reduce(function(a,x){return a+x.qm},0))+'</td><td class="n">'+fmt(cur.rows.reduce(function(a,x){return a+x.w},0))+'</td><td class="n">'+fmt(kidsT.reduce(function(a,k){return a+k.ptr},0))+'</td></tr></tbody></table></div>';
+    '<tr class="tot"><td>Total</td><td class="n">'+fmt(cur.rows.reduce(function(a,x){return a+x.qf},0))+'</td><td class="n">'+fmt(cur.rows.reduce(function(a,x){return a+x.qm},0))+'</td><td class="n">'+fmt(cur.rows.reduce(function(a,x){return a+x.w},0))+'</td><td class="n">'+fmt(kidsT.reduce(function(a,k){return a+k.ptr},0))+'</td></tr></tbody></table></div>';
   var tiles="";
   if(has){tiles='<div class="ch-tiles"><div><b>'+fmt(cur.s)+'</b><span>tax saved a year by the reliefs</span></div><div><b>'+fmt(cur.sm)+'</b><span>mother\'s share</span></div><div><b>'+fmt(cur.sf)+'</b><span>father\'s share</span></div><div><b>'+fmt(kidsT.reduce(function(a,k){return a+k.ptr},0))+'</b><span>Parenthood Tax Rebate, used against tax until it runs out</span></div></div>';
-    var yrs=(taxOf(mt-Math.min(cur.Mr,80000))+taxOf(ft-Math.min(cur.Fr,80000)));
+    var yrs=(taxOf(mt-Math.min(cur.Mr,roomM))+taxOf(ft-Math.min(cur.Fr,roomF)));
     tiles+='<p style="margin:0;font-size:15px">'+(TX.q==="auto"?'Best split: QCR to <b>'+who[best.mode]+'</b>.':'QCR to <b>'+who[cur.mode]+'</b>.'+(best.s>cur.s+0.5?' Giving it to '+who[best.mode]+' saves '+fmt(best.s-cur.s)+' more a year.':' This is the best split.'))+
       (yrs>0?' After the reliefs, the two of you pay about '+fmt(yrs)+' tax a year, so the rebate covers roughly '+Math.max(1,Math.ceil(kidsT.reduce(function(a,k){return a+k.ptr},0)/yrs))+' year'+(Math.ceil(kidsT.reduce(function(a,k){return a+k.ptr},0)/yrs)>1?"s":"")+' of tax.':' After the reliefs, no tax is left to pay, so the rebate carries forward.')+'</p>'}
   else tiles='<p class="foot" style="margin-top:12px">Enter the incomes above to see the tax saved.</p>';
-  var warn="";
-  if(cur.Mr>60000)warn+='<div class="ch-warn">The mother\'s child reliefs are '+fmt(cur.Mr)+'. With her CPF and other reliefs she may reach the $80,000 cap. Give the QCR to the father.</div>';
+  var fam=[];
+  if(gcr)fam.push('Grandparent Caregiver Relief, mother: <b>'+fmt(gcr)+'</b>');
+  else if(TX.gcr)fam.push('Grandparent Caregiver Relief: not counted. '+(!gKid?'It needs a child aged 12 or under who is already born.':'It needs the mother to have earned income.'));
+  if(spF)fam.push('Spouse Relief, father: <b>$2,000</b>');
+  else if(TX.sp==="f")fam.push('Spouse Relief: not counted. <span style="color:var(--bad,#b3261e)">The mother earned more than $8,000, so the father can\'t claim it.</span>');
+  if(spM)fam.push('Spouse Relief, mother: <b>$2,000</b> · only if the father earned $8,000 or less last year.');
+  var famH=fam.length?'<ul class="tx-fam">'+fam.map(function(l){return '<li>'+l+'</li>'}).join("")+'</ul>':'';
+  var warn="",lostM=Math.max(0,cur.Mr-roomM),lostF=Math.max(0,cur.Fr-roomF);
+  if(lostM>0)warn+='<div class="ch-warn">The mother\'s reliefs go over the $80,000 cap by <b>'+fmt(lostM)+'</b>, so that much is wasted. '+(cur.mode!=="f"?'Give the QCR to the father. ':'')+'Move reliefs she can share, such as Parent Relief, to the father.</div>';
+  else if(!mo&&cur.Mr>60000)warn+='<div class="ch-warn">The mother\'s child and family reliefs are '+fmt(cur.Mr)+'. Enter her other reliefs above to check the $80,000 cap.</div>';
+  if(lostF>0)warn+='<div class="ch-warn">The father\'s reliefs go over the $80,000 cap by <b>'+fmt(lostF)+'</b>. '+(cur.mode!=="m"?'Give the QCR to the mother. ':'')+'Move reliefs he can share, such as Parent Relief, to the mother.</div>';
   if(kidsT.some(function(k){return !k.fixed&&k.w>46000}))warn+='<div class="ch-warn">For at least one child, QCR plus WMCR reaches the $50,000 per-child cap, so part of the WMCR is lost.</div>';
-  out.innerHTML=tiles+tbl+warn;
+  out.innerHTML=tiles+tbl+famH+warn;
 }
 
 var chRO=new ResizeObserver(draw);chRO.observe(svg);
