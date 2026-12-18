@@ -992,6 +992,7 @@ table.ch-pb td.ch-age{white-space:nowrap}table.ch-pb td.ch-age small,table.ch-pb
 .cl-plan .v small{font-family:"Plus Jakarta Sans";font-size:14px;color:var(--muted);font-weight:600}
 .cl-plan p{margin:6px 0 0;font-size:14px;color:var(--muted)}
 .cl-plan p b{color:var(--ink)}
+.cl-plan p.be{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:13px}.cl-plan p.be b{white-space:nowrap}
 .cl-fig{position:relative;min-height:280px;margin-top:10px}.cl-fig svg{position:absolute;inset:0;width:100%;height:100%}
 .cl-keys{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;margin-top:6px}.cl-keys i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
 table.cl-t{width:100%;border-collapse:collapse;font-size:15px}
@@ -1035,6 +1036,7 @@ table.cl-t tr.me td{background:var(--accent-soft)}
     <div class="cl-keys"><span><i style="background:var(--p-std)"></i>Standard</span><span><i style="background:var(--p-esc)"></i>Escalating</span><span><i style="background:var(--p-bas)"></i>Basic (estimate)</span></div>
     <h3 style="margin:20px 0 6px;font-size:17px">Total received by age</h3>
     <div style="overflow-x:auto"><table class="cl-t" id="cl-cum"></table></div>
+    <p class="cl-note" id="cl-be-note"></p>
   </div>
 
   <div class="card">
@@ -2267,15 +2269,20 @@ function render(){
   if(over&&S.pick==="ers"&&y55<2025)src="topping up to today's ERS of "+fmt(ra55);
   $("#cl-lead").innerHTML="Based on "+src+(age>=65?". ":", growing to about <b>"+fmt(Math.round(r65/100)*100)+"</b> by 65. ")+"Payouts from age "+start+(start>65?" (you wait "+(start-65)+" year"+(start>66?"s":"")+")":"")+".";
   var e85=esc*Math.pow(1.02,Math.max(0,85-start));
+  var be=function(m0,g){var t=0,n=0;while(t<r65&&n<1200){t+=m0*Math.pow(g,Math.floor(n/12));n++}return n},
+      beTxt=function(n){var y=Math.floor(n/12),m=n%12,A=start+y;return 'Breakeven: full '+fmtK(r65)+' back by <b>age '+A+(m?', '+m+' mth'+(m>1?'s':''):'')+'</b>'},
+      bS=be(std,1),bE=be(esc,1.02),bB=be(bas,1);
+  R.be={s:bS,e:bE,b:bB};
   $("#cl-plans").innerHTML=
-    '<div class="cl-plan" style="--pc:var(--p-std)"><div class="nm">Standard</div><div class="v">'+fmt(r10(std))+' <small>a month</small></div><p>The same amount for life. <b>Default plan.</b></p></div>'+
-    '<div class="cl-plan" style="--pc:var(--p-esc)"><div class="nm">Escalating</div><div class="v">'+fmt(r10(esc))+' <small>to start</small></div><p>Rises 2% a year: about <b>'+fmt(r10(e85))+'</b> at 85.</p></div>'+
-    '<div class="cl-plan" style="--pc:var(--p-bas)"><div class="nm">Basic</div><div class="v">~'+fmt(r10(bas))+' <small>a month</small></div><p>Estimate. Falls later, once CPF balances drop below $60,000.</p></div>';
+    '<div class="cl-plan" style="--pc:var(--p-std)"><div class="nm">Standard</div><div class="v">'+fmt(r10(std))+' <small>a month</small></div><p>The same amount for life. <b>Default plan.</b></p><p class="be">'+beTxt(bS)+'</p></div>'+
+    '<div class="cl-plan" style="--pc:var(--p-esc)"><div class="nm">Escalating</div><div class="v">'+fmt(r10(esc))+' <small>to start</small></div><p>Rises 2% a year: about <b>'+fmt(r10(e85))+'</b> at 85.</p><p class="be">'+beTxt(bE)+'</p></div>'+
+    '<div class="cl-plan" style="--pc:var(--p-bas)"><div class="nm">Basic</div><div class="v">~'+fmt(r10(bas))+' <small>a month</small></div><p>Estimate. Falls later, once CPF balances drop below $60,000.</p><p class="be">'+beTxt(bB)+' (estimate)</p></div>';
   // cumulative
   var ages=[75,80,85,90,95],cum=function(f){return ages.map(function(A){var t=0;for(var a=start;a<A;a++)t+=12*f(a);return t})};
   var cs=cum(function(){return std}),ce=cum(function(a){return esc*Math.pow(1.02,a-start)}),cb=cum(function(){return bas});
   $("#cl-cum").innerHTML='<thead><tr><th>Plan</th>'+ages.map(function(a){return '<th>By '+a+'</th>'}).join("")+'</tr></thead><tbody>'+
     [["Standard",cs],["Escalating",ce],["Basic (estimate)",cb]].map(function(r){return '<tr><td><b>'+r[0]+'</b></td>'+r[1].map(function(v,i){var best=Math.max(cs[i],ce[i])===v&&r[0]!=="Basic (estimate)";return '<td'+(best?' style="color:var(--good);font-weight:800"':'')+'>'+fmtK(v)+'</td>'}).join("")+'</tr>'}).join("")+'</tbody>';
+  $("#cl-be-note").innerHTML='<b>Breakeven age</b> is when total payouts equal your Retirement Account at 65 (about '+fmt(Math.round(r65/100)*100)+'). Payouts carry on for life after that. If you pass away earlier, CPF pays your unused savings and premium balance (without interest) to your beneficiaries, so the money is not lost.';
   // sums table
   $("#cl-sums-sub").textContent=(y55<2016?"Retirement sums started in 2016, so these are the 2016 sums.":"For people turning 55 in "+y55+(sm.est?" (estimated)":"")+".")+" Payouts from age "+start+".";
   var rows=[["BRS","Basic Retirement Sum",sm.b,"brs"],["FRS","Full Retirement Sum",sm.f,"frs"],["ERS","Enhanced Retirement Sum",sm.e,"ers"]];
@@ -2296,11 +2303,12 @@ function draw(){if(!R)return;var W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)
   o+='<path d="M'+X(a0)+','+Y(R.std)+'H'+X(a1)+'" stroke="var(--p-std)" stroke-width="3" fill="none"/>';
   o+='<path d="'+esc+'" stroke="var(--p-esc)" stroke-width="3" fill="none"/>';
   var cross=a0+Math.log(1/ESC)/Math.log(1.02);if(cross<a1){o+='<line x1="'+X(cross)+'" x2="'+X(cross)+'" y1="'+T+'" y2="'+B+'" stroke="var(--muted)" stroke-dasharray="3 3"/><text x="'+(X(cross)+5)+'" y="'+(T+12)+'" font-size="11" fill="var(--muted)">Escalating overtakes at ~'+Math.ceil(cross)+'</text>'}
+  var bx=R.start+R.be.s/12;if(bx<a1){o+='<circle cx="'+X(bx)+'" cy="'+Y(R.std)+'" r="5" fill="var(--p-std)" stroke="#fff" stroke-width="2"/><text x="'+X(bx)+'" y="'+(Y(R.std)+20)+'" text-anchor="middle" font-size="11" font-weight="700" fill="var(--p-std)" stroke="var(--card)" stroke-width="4" paint-order="stroke">Breakeven ~'+Math.floor(bx)+'</text>'}
   svg.innerHTML=o}
 var clRO=new ResizeObserver(draw);clRO.observe(svg);
 $("#cl-copy").addEventListener("click",function(){if(!R)return;
   var t=["CPF LIFE estimate (CPF figures as at Dec 2026)","Turns 55 in "+R.y55+": BRS "+fmt(R.sm.b)+", FRS "+fmt(R.sm.f)+", ERS "+fmt(R.sm.e)+(R.sm.est?" (estimated)":""),
-    "Retirement Account at 65: about "+fmt(Math.round(R.r65/100)*100),"Monthly payout from age "+R.start+":","  - Standard: "+fmt(r10(R.std)),"  - Escalating: "+fmt(r10(R.esc))+" to start, rising 2% a year","  - Basic: about "+fmt(r10(R.bas))+" (estimate)","","Estimates only. Check the CPF app's payout estimator for your own figures."].join("\n");
+    "Retirement Account at 65: about "+fmt(Math.round(R.r65/100)*100),"Monthly payout from age "+R.start+":","  - Standard: "+fmt(r10(R.std)),"  - Escalating: "+fmt(r10(R.esc))+" to start, rising 2% a year","  - Basic: about "+fmt(r10(R.bas))+" (estimate)","Breakeven age (payouts = RA at 65): Standard "+(R.start+Math.floor(R.be.s/12))+", Escalating "+(R.start+Math.floor(R.be.e/12))+", Basic ~"+(R.start+Math.floor(R.be.b/12)),"","Estimates only. Check the CPF app's payout estimator for your own figures."].join("\n");
   var el=$("#cl-toast");if(!navigator.clipboard){el.textContent="Copy is blocked here.";return}
   navigator.clipboard.writeText(t).then(function(){el.textContent="Copied. Paste it into a message."},function(){el.textContent="Copy is blocked here."})});
 render();
