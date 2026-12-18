@@ -1037,6 +1037,9 @@ table.cl-t tr.me td{background:var(--accent-soft)}
     <h3 style="margin:20px 0 6px;font-size:17px">Total received by age</h3>
     <div style="overflow-x:auto"><table class="cl-t" id="cl-cum"></table></div>
     <p class="cl-note" id="cl-be-note"></p>
+    <h3 style="margin:20px 0 6px;font-size:17px">What your money earns, by how long you live</h3>
+    <div style="overflow-x:auto"><table class="cl-t" id="cl-irr"></table></div>
+    <p class="cl-note" id="cl-irr-note"></p>
   </div>
 
   <div class="card">
@@ -2283,6 +2286,12 @@ function render(){
   $("#cl-cum").innerHTML='<thead><tr><th>Plan</th>'+ages.map(function(a){return '<th>By '+a+'</th>'}).join("")+'</tr></thead><tbody>'+
     [["Standard",cs],["Escalating",ce],["Basic (estimate)",cb]].map(function(r){return '<tr><td><b>'+r[0]+'</b></td>'+r[1].map(function(v,i){var best=Math.max(cs[i],ce[i])===v&&r[0]!=="Basic (estimate)";return '<td'+(best?' style="color:var(--good);font-weight:800"':'')+'>'+fmtK(v)+'</td>'}).join("")+'</tr>'}).join("")+'</tbody>';
   $("#cl-be-note").innerHTML='<b>Breakeven age</b> is when total payouts equal your Retirement Account at 65 (about '+fmt(Math.round(r65/100)*100)+'). Payouts carry on for life after that. If you pass away earlier, CPF pays your unused savings and premium balance (without interest) to your beneficiaries, so the money is not lost.';
+  // implied yearly return on RA at 65, by age of death
+  var irr=function(m0,g,A){var n=(A-start)*12;if(n<=0)return null;var pv=function(r){var i=Math.pow(1+r,1/12)-1,v=0;for(var k=0;k<n;k++)v+=m0*Math.pow(g,Math.floor(k/12))/Math.pow(1+i,(start-65)*12+k+1);return v};var lo=-0.5,hi=0.3;for(var t=0;t<80;t++){var mid=(lo+hi)/2;if(pv(mid)>r65)lo=mid;else hi=mid}return (lo+hi)/2},
+      iAges=[80,85,90,95],pc=function(v){return v===null?"–":(v<0?"−":"")+Math.abs(v*100).toFixed(1)+"%"};
+  $("#cl-irr").innerHTML='<thead><tr><th>Plan</th>'+iAges.map(function(a){return '<th>To '+a+'</th>'}).join("")+'</tr></thead><tbody>'+
+    [["Standard",std,1],["Escalating",esc,1.02],["Basic (estimate)",bas,1]].map(function(r){return '<tr><td><b>'+r[0]+'</b></td>'+iAges.map(function(A){var v=irr(r[1],r[2],A);return '<td'+(v!==null&&v>=0.04?' style="color:var(--good);font-weight:800"':v!==null&&v<0?' style="color:var(--bad,#b3261e)"':'')+'>'+pc(v)+'</td>'}).join("")+'</tr>'}).join("")+'</tbody>';
+  $("#cl-irr-note").innerHTML='Yearly return on your Retirement Account at 65, like an interest rate. <b>Green</b> means 4% or more, the Retirement Account\'s base interest rate. An average 65-year-old in Singapore lives to about <b>85 (men)</b> or <b>88 (women)</b> (SingStat, 2025). CPF LIFE is insurance against living longer than that. Returns count payouts only, not money left to beneficiaries.';
   // sums table
   $("#cl-sums-sub").textContent=(y55<2016?"Retirement sums started in 2016, so these are the 2016 sums.":"For people turning 55 in "+y55+(sm.est?" (estimated)":"")+".")+" Payouts from age "+start+".";
   var rows=[["BRS","Basic Retirement Sum",sm.b,"brs"],["FRS","Full Retirement Sum",sm.f,"frs"],["ERS","Enhanced Retirement Sum",sm.e,"ers"]];
